@@ -1,0 +1,75 @@
+test_asphalt_not_overwritten_or_guessed_grade (test_collect.PipelineTest.test_asphalt_not_overwritten_or_guessed_grade) ... ok
+test_camp_polygon_retained_once (test_collect.PipelineTest.test_camp_polygon_retained_once) ... ok
+test_closed_road_stays_line (test_collect.PipelineTest.test_closed_road_stays_line) ... ok
+test_cycle_terminates (test_collect.PipelineTest.test_cycle_terminates) ... ok
+test_grade2_does_not_invent_surface_or_permission (test_collect.PipelineTest.test_grade2_does_not_invent_surface_or_permission) ... ok
+test_integrity_and_spatial_query (test_collect.PipelineTest.test_integrity_and_spatial_query) ... ok
+test_media_link_preserved_no_photo_download (test_collect.PipelineTest.test_media_link_preserved_no_photo_download) ... ok
+test_national_handoff_has_no_gap_for_each_highway_class (test_collect.PipelineTest.test_national_handoff_has_no_gap_for_each_highway_class) ... ok
+test_non_national_path_keeps_existing_visibility (test_collect.PipelineTest.test_non_national_path_keeps_existing_visibility) ... ok
+test_non_osm_not_fabricated (test_collect.PipelineTest.test_non_osm_not_fabricated) ... ok
+test_overview_exact_geometry_and_nonoverlap (test_collect.PipelineTest.test_overview_exact_geometry_and_nonoverlap) ... ok
+test_regional_coverage_does_not_clip_west_bank (test_collect.PipelineTest.test_regional_coverage_does_not_clip_west_bank) ... ok
+test_reserved_tag_collision_kept_in_raw_index (test_collect.PipelineTest.test_reserved_tag_collision_kept_in_raw_index) ... ok
+test_same_way_geometry_for_road_and_marking (test_collect.PipelineTest.test_same_way_geometry_for_road_and_marking) ... ok
+test_unsealed_and_asphalt_tracks_same_data_layer (test_collect.PipelineTest.test_unsealed_and_asphalt_tracks_same_data_layer) ... ok
+test_valley_keeps_name_and_shape_without_design (test_collect.PipelineTest.test_valley_keeps_name_and_shape_without_design) ... ok
+test_way_node_refs_and_relation_roles_preserved (test_collect.PipelineTest.test_way_node_refs_and_relation_roles_preserved) ... ok
+test_byte_limit (test_fetch_network.NetworkTests.test_byte_limit) ... ok
+test_checksum_failure_not_published (test_fetch_network.NetworkTests.test_checksum_failure_not_published) ... ok
+test_checksum_filename_tracks_configured_source (test_fetch_network.NetworkTests.test_checksum_filename_tracks_configured_source) ... ok
+test_configured_source_is_allowed (test_fetch_network.NetworkTests.test_configured_source_is_allowed) ... ok
+test_does_not_retry_denial_or_cert_error (test_fetch_network.NetworkTests.test_does_not_retry_denial_or_cert_error) ... ok
+test_failed_transfer_keeps_existing_source (test_fetch_network.NetworkTests.test_failed_transfer_keeps_existing_source) ... ok
+test_https_still_checks_certificates (test_fetch_network.NetworkTests.test_https_still_checks_certificates) ... ok
+test_ipv4_only_socket_selection_and_retry_close (test_fetch_network.NetworkTests.test_ipv4_only_socket_selection_and_retry_close) ... ok
+test_metadata_limit (test_fetch_network.NetworkTests.test_metadata_limit) ... ok
+test_network_error_switches_to_ipv4 (test_fetch_network.NetworkTests.test_network_error_switches_to_ipv4) ... OSM source connection attempt 1/4 (automatic) failed: <urlopen error [Errno 101] Network is unreachable>
+OSM source connection attempt 2/4 (automatic) failed: <urlopen error [Errno 101] Network is unreachable>
+ok
+test_origin_and_tls_downgrade_rejected (test_fetch_network.NetworkTests.test_origin_and_tls_downgrade_rejected) ... ok
+test_partial_download_restarts_from_zero (test_fetch_network.NetworkTests.test_partial_download_restarts_from_zero) ... OSM source connection attempt 1/4 (automatic) failed: [Errno 104] reset
+ok
+test_retry_budget_and_honest_final_error (test_fetch_network.NetworkTests.test_retry_budget_and_honest_final_error) ... OSM source connection attempt 1/4 (automatic) failed: <urlopen error [Errno 101] Network is unreachable>
+OSM source connection attempt 2/4 (automatic) failed: <urlopen error [Errno 101] Network is unreachable>
+OSM source connection attempt 3/4 (IPv4) failed: <urlopen error [Errno 101] Network is unreachable>
+OSM source connection attempt 4/4 (IPv4) failed: <urlopen error [Errno 101] Network is unreachable>
+ok
+test_wrong_checksum_filename_is_rejected (test_fetch_network.NetworkTests.test_wrong_checksum_filename_is_rejected) ... ok
+test_church_inside_a_building_gets_one_unclipped_anchor_and_exact_emblem (test_mobile_assets.AreaPoiAnchorTests.test_church_inside_a_building_gets_one_unclipped_anchor_and_exact_emblem) ... ok
+test_complete_topology_and_small_names_index (test_mobile_assets.MobileAssetsTests.test_complete_topology_and_small_names_index) ... ok
+test_approved_reference_grade_and_fallback_cases (test_presentation.PresentationTests.test_approved_reference_grade_and_fallback_cases) ... ok
+test_asphalt_precedes_grade_without_inventing_grade (test_presentation.PresentationTests.test_asphalt_precedes_grade_without_inventing_grade) ... ok
+test_common_road_rendering_keeps_raw_source_tags_untouched (test_presentation.PresentationTests.test_common_road_rendering_keeps_raw_source_tags_untouched) ... ok
+test_exact_trail_identity_and_current_name_required (test_presentation.PresentationTests.test_exact_trail_identity_and_current_name_required) ... ok
+test_local_relation_only_and_transparent_override (test_presentation.PresentationTests.test_local_relation_only_and_transparent_override) ... ok
+test_poi_narrow_rules (test_presentation.PresentationTests.test_poi_narrow_rules) ... ok
+test_verified_override_requires_current_name (test_presentation.PresentationTests.test_verified_override_requires_current_name) ... ok
+test_builder_profile_change_forces_rebuild (test_release.ReleaseTest.test_builder_profile_change_forces_rebuild) ... ok
+test_corrupt_same_size_rejected (test_release.ReleaseTest.test_corrupt_same_size_rejected) ... ok
+test_no_publish_switch_causes_no_write (test_release.ReleaseTest.test_no_publish_switch_causes_no_write) ... ok
+test_only_standard_public_runner_and_no_paid_storage (test_release.ReleaseTest.test_only_standard_public_runner_and_no_paid_storage) ... ok
+test_partial_download_rejected (test_release.ReleaseTest.test_partial_download_rejected) ... ok
+test_private_repo_rejected (test_release.ReleaseTest.test_private_repo_rejected) ... ok
+test_resource_guard_fails_closed (test_release.ReleaseTest.test_resource_guard_fails_closed) ... ok
+test_traversal_rejected (test_release.ReleaseTest.test_traversal_rejected) ... ok
+test_upload_failure_never_exposes_draft (test_release.ReleaseTest.test_upload_failure_never_exposes_draft) ... ok
+test_wrong_repository_rejected (test_release.ReleaseTest.test_wrong_repository_rejected) ... ok
+test_asphalt_colour_and_relation_remain_one_vector_feature (test_vector.VectorTest.test_asphalt_colour_and_relation_remain_one_vector_feature) ... ok
+test_camp_polygon_survives_real_mvt_encoding (test_vector.VectorTest.test_camp_polygon_survives_real_mvt_encoding) ... ok
+test_grade_survives_real_mvt_encoding (test_vector.VectorTest.test_grade_survives_real_mvt_encoding) ... ok
+test_national_path_footway_and_steps_exist_once_through_handoff (test_vector.VectorTest.test_national_path_footway_and_steps_exist_once_through_handoff) ... ok
+test_national_primary_road_has_overview_before_detail_starts (test_vector.VectorTest.test_national_primary_road_has_overview_before_detail_starts) ... ok
+test_non_national_path_has_single_overview_and_detail_owner (test_vector.VectorTest.test_non_national_path_has_single_overview_and_detail_owner) ... ok
+test_release_gate_checks_real_encoded_walking_path_handoff (test_vector.VectorTest.test_release_gate_checks_real_encoded_walking_path_handoff) ... ok
+test_vector_overview_and_detail_zooms_do_not_overlap (test_vector.VectorTest.test_vector_overview_and_detail_zooms_do_not_overlap) ... ok
+test_common_osm_services_receive_a_real_anchor_without_changing_tags (test_visibility.VisibilityTests.test_common_osm_services_receive_a_real_anchor_without_changing_tags) ... ok
+test_country_and_city_labels_are_present_at_country_scales (test_visibility.VisibilityTests.test_country_and_city_labels_are_present_at_country_scales) ... ok
+test_water_overview_is_selected_from_real_geometry_size (test_visibility.VisibilityTests.test_water_overview_is_selected_from_real_geometry_size) ... ok
+
+----------------------------------------------------------------------
+Ran 61 tests in 2.305s
+
+OK
+{"repository": "owner/BeDarki-MapData", "release": "osm-20261201T000000Z-1234567890-abcdef1234", "candidate": true, "publishRequested": false, "assetCount": 2}
+{"repository": "owner/BeDarki-MapData", "release": "osm-20261201T000000Z-1234567890-abcdef1234", "candidate": true, "publishRequested": true, "assetCount": 2}

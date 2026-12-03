@@ -1,3 +1,13 @@
+# BeDarki MapData 0.1.5
+
+OSM country-wide vector data for BeDarki 0.6.20. Changes: major water areas and named rivers at overview scales; ordinary roads/tracks/paths have their own non-overlapping overview/detail ranges; generic OSM services/shops/amenities retain a clickable label anchor. Raw tags and original geometry are preserved in detail layers and the full source/index. The overview keeps only display/identity/access fields, without duplicating full nested route descriptions; residential/service streets enter at z11, tracks/unclassified roads at z10. A readable map uses scale and collision rules, rather than drawing every point simultaneously.
+
+Upload the entire contents of BeDarki-MapData-0.1.5-Visibility.zip to the root of GorALexeY/BeDarki-MapData, preserving folders. Run Actions -> BeDarki free map data -> main, with publishing enabled. Wait for the full job including publication. Existing data and the last good release remain intact. Install BeDarki 0.6.20 afterwards; update an existing offline package separately from the map download menu.
+
+No IHM/Mapeak data or artwork. Public standard GitHub Actions and Releases only; unchanged source-change check every six hours. No paid runner, owner server, R2 or token setup is introduced by this update.
+
+---
+
 # BeDarki-MapData 0.1.4
 
 Отдельный сборщик картографических данных BeDarki. Android-проект, оформление, ключи приложения, координаты пользователей и токены сюда не входят.

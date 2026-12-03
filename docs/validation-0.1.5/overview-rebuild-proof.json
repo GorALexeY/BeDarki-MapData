@@ -1,0 +1,10 @@
+{
+  "fingerprint": {
+    "builderSha256": "a0fa033d1d9b3b77bfb6af94dea714c2e2235f2d738f5b075a2a6fb8b09d776b",
+    "sourceSha256": "b08b2c91b53d0e80f0cda526fd8ad44f028485b3801b992e8c2f5c4548684c14"
+  },
+  "originalObjectsUnchanged": true,
+  "overviewFeatures": 499475,
+  "procedure": "Only overview re-emitted through final production overview_feature after a fresh full-PBF collection",
+  "roadsGeojsonSha256Unchanged": "17aae17e60551185df4a7b8a5f57861371c7a35924ab2c2bd7f683b91bf1af73"
+}

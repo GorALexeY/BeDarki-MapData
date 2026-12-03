@@ -1,0 +1,155 @@
+{
+  "assets": [
+    {
+      "bytes": 400845630,
+      "name": "israel.pmtiles",
+      "role": "vector-map",
+      "sha256": "c1edde944ca248c89d5b1e2effd44cc3d518b8858affa6e59f18469be2a0aeaf"
+    },
+    {
+      "bytes": 407033663,
+      "name": "objects.sqlite.gz",
+      "role": "details-search-index",
+      "sha256": "9b4367053118a448910812dd463f6eabb2120f0326751611e1aa2eefd7417690"
+    },
+    {
+      "bytes": 153869254,
+      "name": "israel.osm.pbf",
+      "role": "complete-ODbL-source",
+      "sha256": "b08b2c91b53d0e80f0cda526fd8ad44f028485b3801b992e8c2f5c4548684c14"
+    },
+    {
+      "bytes": 6229,
+      "name": "collection-report.json",
+      "role": "audit",
+      "sha256": "bd307ce9adfa1ccd82273202c13f6c2091a48ac7c690364b3bb35a2bc8afb56a"
+    },
+    {
+      "bytes": 45803,
+      "name": "trail-10816954.json.gz",
+      "role": "known-trail",
+      "sha256": "8ab63da8fa8328942285de01c90ec9b25636edfa38d63e3d00b82c140bb67ce9"
+    },
+    {
+      "bytes": 502401,
+      "name": "trail-282071.json.gz",
+      "role": "known-trail",
+      "sha256": "c6fd9d38efaf8a8e9d4fea0cadaba66697a329039d07ae90c83fda8697ae9773"
+    },
+    {
+      "bytes": 43320,
+      "name": "trail-568661.json.gz",
+      "role": "known-trail",
+      "sha256": "a3429a2a7a306cca795cdd63a032a0a26ef792330ace28c5a0e41a7e757ea585"
+    },
+    {
+      "bytes": 27539,
+      "name": "trail-5145441.json.gz",
+      "role": "known-trail",
+      "sha256": "77b0ca09957fbe455f12c6009572576f68522fa5cad23095f6c8936735133570"
+    },
+    {
+      "bytes": 41700,
+      "name": "trail-14730532.json.gz",
+      "role": "known-trail",
+      "sha256": "61ba58874a76cfb8e02c222911c6613ba1b40eeb9d36b2ccfb9b71afd1c96326"
+    },
+    {
+      "bytes": 452591,
+      "name": "trail-11123868.json.gz",
+      "role": "known-trail",
+      "sha256": "82b2c7d83d5f6c0bd5cdce54b8349745759a1b3804523f6f6513788f55007584"
+    },
+    {
+      "bytes": 36104,
+      "name": "trail-15787317.json.gz",
+      "role": "known-trail",
+      "sha256": "3a32e6ca64dbd07c5336f37cfba6917c01395fffc82b6de5281348b7bb769acf"
+    },
+    {
+      "bytes": 45025,
+      "name": "trail-6148296.json.gz",
+      "role": "known-trail",
+      "sha256": "8b01d98759c0982f3de78bbf4c74353ef524a064b1d9f9604e498ff044abff4b"
+    },
+    {
+      "bytes": 48666,
+      "name": "trail-7121629.json.gz",
+      "role": "known-trail",
+      "sha256": "a35be5367b5abce1de8a98200c255c46cfb9548089238754376dc13b26e170e7"
+    },
+    {
+      "bytes": 34083,
+      "name": "trail-364191.json.gz",
+      "role": "known-trail",
+      "sha256": "01f396e8ce05982307af3c34e410f3e440d438be0c654658487170f2df9c72f2"
+    },
+    {
+      "bytes": 19600,
+      "name": "trail-15582430.json.gz",
+      "role": "known-trail",
+      "sha256": "b893bcfa391f556f2d0917424490a9102ab697ab99ab5fa9e227fe2986759349"
+    },
+    {
+      "bytes": 5353,
+      "name": "trails.json",
+      "role": "known-trail-catalog",
+      "sha256": "0047d9e7352ab65498186330055eaee62ac64feae79e7e9c558315d6aa3c975b"
+    },
+    {
+      "bytes": 17070292,
+      "name": "search.sqlite.gz",
+      "role": "compact-search-index",
+      "sha256": "6c60cf98cb97527af9edf945ea4511d993551daa6531079ef66be98f216ce17b"
+    }
+  ],
+  "buildSeconds": 557.07,
+  "builderSha256": "a0fa033d1d9b3b77bfb6af94dea714c2e2235f2d738f5b075a2a6fb8b09d776b",
+  "builderVersion": "0.1.5",
+  "externalUnchanged": [
+    "terrain/DEM",
+    "contours derived on device",
+    "BRouter routing graph",
+    "weather/IMS radar",
+    "photo origins"
+  ],
+  "layers": {
+    "aeroways": 1835,
+    "barriers": 30908,
+    "boundaries": 3825,
+    "buildings": 1206333,
+    "camps": 1455,
+    "details": 60292,
+    "landcover": 106847,
+    "landforms": 1270,
+    "map_labels": 122408,
+    "military": 1873,
+    "other": 165190,
+    "peaks": 1178,
+    "places": 6692,
+    "poi": 96167,
+    "protected": 488,
+    "roads": 680179,
+    "water": 5854,
+    "waterways": 23141
+  },
+  "maxzoom": 14,
+  "presentationSchema": "bedarki-presentation-v1",
+  "productionReady": false,
+  "release": "osm-20261203T003859Z-b08b2c91b5-a0fa033d1d",
+  "requiresAppAdapter": true,
+  "roadGeometryPolicy": "one OSM way; markings in the same feature; no parallel external road source",
+  "schema": "bedarki-mapdata-v1",
+  "searchSchema": "bedarki-search-v1",
+  "source": {
+    "attribution": "© OpenStreetMap contributors",
+    "bytes": 153869254,
+    "license": "ODbL-1.0",
+    "md5": "3af8cfb67ad33fd5cee22e54326c3691",
+    "osmTimestamp": "2026-12-03T00:38:59Z",
+    "sha256": "b08b2c91b53d0e80f0cda526fd8ad44f028485b3801b992e8c2f5c4548684c14",
+    "url": "https://download.openstreetmap.fr/extracts/asia/israel_and_palestine.osm.pbf"
+  },
+  "staticApkPolicy": "retain current small static assets and themes; not part of this OSM publication",
+  "trailSchema": "bedarki-trail-v1"
+}

@@ -146,6 +146,8 @@ def category(tags):
     if tags.get('ref:IL:inature') and details:return 'attraction'
     if amenity in {'parking','toilets'}:return amenity
     if amenity=='place_of_worship':return 'historic'
+    if any(tags.get(k) and tags.get(k) not in {'no','false'} for k in ('amenity','shop','office','healthcare','emergency','craft','tourism')):return 'osm_other'
+    if details and natural and natural not in {'water','wood','scrub','grassland','sand','valley','ridge','cliff','peak'}:return 'osm_other'
     return ''
 
 

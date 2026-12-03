@@ -90,10 +90,12 @@ class PipelineTest(unittest.TestCase):
                 self.assertEqual(overview['tippecanoe']['maxzoom'] + 1,
                                  road['tippecanoe']['minzoom'])
                 self.assertEqual(overview['geometry'], road['geometry'])
-                self.assertEqual(overview['properties'], road['properties'])
+                for key,value in overview['properties'].items():self.assertEqual(value,road['properties'][key])
+                self.assertIn('route_relations_json',road['properties'])
+                self.assertNotIn('route_relations_json',overview['properties'])
 
     def test_non_national_path_keeps_existing_visibility(self):
-        self.assertFalse(self.features('route_overview', 18))
+        self.assertEqual(self.features('route_overview', 18)[0]['tippecanoe'], {'layer':'route_overview','minzoom':11,'maxzoom':12})
         self.assertEqual(self.features('roads', 18)[0]['tippecanoe']['minzoom'], 13)
 
     def test_camp_polygon_retained_once(self):

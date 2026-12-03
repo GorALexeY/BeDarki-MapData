@@ -15,7 +15,7 @@ from common import Budget, SCHEMA, atomic_json, compact
 from presentation import render_properties
 
 POI_KEYS = {'tourism', 'historic', 'amenity', 'shop', 'office', 'emergency', 'healthcare'}
-LANDFORMS = {'valley', 'ridge', 'arete', 'cliff', 'gorge', 'saddle', 'mountain_range'}
+LANDFORMS = {'valley', 'ridge', 'arete', 'cliff', 'gorge', 'canyon', 'escarpment', 'saddle', 'mountain_range'}
 AREAL_KEYS = {'building', 'landuse', 'boundary', 'leisure', 'water', 'area:highway'}
 AREAL_NATURAL = {'water', 'wood', 'scrub', 'heath', 'grassland', 'sand', 'wetland', 'bare_rock', 'scree', 'shingle', 'beach', 'glacier'}
 
@@ -68,7 +68,7 @@ def layer_for(tags):
     return 'other'
 
 
-def minzoom(layer, tags, geom_type):
+def minzoom(layer, tags, geom_type, geom=None):
     if layer == 'roads':
         h = tags.get('highway', '')
         if h.startswith(('motorway', 'trunk')):
@@ -83,11 +83,15 @@ def minzoom(layer, tags, geom_type):
             return 12
         return 13
     if layer == 'places':
-        return {'country': 2, 'state': 5, 'city': 6, 'town': 9, 'village': 11}.get(tags.get('place'), 13)
+        return {'country': 2, 'state': 5, 'city': 5, 'town': 7, 'village': 10}.get(tags.get('place'), 13)
     if layer in {'boundaries', 'protected', 'military'}:
         return 7
     if layer == 'waterways':
-        return 8 if tags.get('waterway') == 'river' else 12
+        return 6 if tags.get('waterway') == 'river' else 8 if tags.get('name') or tags.get('name:he') else 11
+    if layer in {'water', 'landcover'} and geom is not None and geom_type in {'Polygon', 'MultiPolygon'}:
+        # Geographic area controls display importance only, never height or routing.
+        area = geom.area
+        return 5 if area >= .002 else 7 if area >= .0002 else 9 if area >= .00001 else 12
     if layer in {'water', 'landcover', 'landforms'}:
         return 10
     if layer == 'buildings':
@@ -146,6 +150,21 @@ def tile_properties(typ, ident, tags, routes):
 
 
 LABEL_LAYERS = {'poi', 'camps', 'water', 'protected', 'peaks', 'places', 'landforms', 'military'}
+
+def overview_feature(feature):
+    """A compact view of the same way; detailed tiles and the index keep all tags."""
+    props=feature['properties'];detail=feature['tippecanoe']['minzoom']
+    if feature['tippecanoe']['layer']!='roads' or feature['geometry']['type'] not in {'LineString','MultiLineString'} or not props.get('highway'):
+        return None
+    memberships=json.loads(props.get('route_relations_json','[]'))
+    national=any(r['tags'].get('route') in {'hiking','foot'} and r['tags'].get('network') in {'iwn','nwn'} for r in memberships)
+    minimum=5 if national else 10 if props['highway'] in {'track','unclassified'} else 11
+    if detail<=minimum:return None
+    keep={'osm_type','osm_id','osm_key','highway','ref','name','name:he','name:en','surface','tracktype','colour','osmc:symbol',
+          'access','foot','vehicle','motor_vehicle','motorcar','bridge','tunnel','oneway','4wd_only','sac_scale','trail_visibility',
+          'bd_kind','bd_supported','bd_class','bd_color','bd_colours','bd_layer','bd_link','bd_rail'}
+    compact_props={k:v for k,v in props.items() if k in keep or k.startswith(('bd_route_','bd_slot_'))}
+    return dict(feature,properties=compact_props,tippecanoe={'layer':'route_overview','minzoom':minimum,'maxzoom':detail-1})
 
 def label_feature(typ, ident, layer, geom, props):
     # One anchor from the full geometry, including POIs tagged on buildings.
@@ -215,7 +234,7 @@ def collect(pbf, output, source, budget=None):
         db.execute('INSERT INTO feature_bounds VALUES(?,?,?,?,?)', (fid, x0, x1, y0, y1))
         props = tile_properties(typ, ident, tags, membership)
         feature = {'type': 'Feature', 'id': fid, 'geometry': geometry, 'properties': props,
-                   'tippecanoe': {'layer': layer, 'minzoom': minzoom(layer, tags, geom.geom_type)}}
+                   'tippecanoe': {'layer': layer, 'minzoom': minzoom(layer, tags, geom.geom_type, geom)}}
         def emit(name, item):
             if name not in streams:
                 streams[name] = (output / (name + '.geojsonseq')).open('w', encoding='utf-8')
@@ -232,16 +251,13 @@ def collect(pbf, output, source, budget=None):
                        (label['id'], anchor[0], anchor[0], anchor[1], anchor[1]))
             emit('map_labels', label)
             stats['features_map_labels'] += 1
-        national = [r for r in membership if r['tags'].get('route') in {'hiking', 'foot'} and r['tags'].get('network') in {'iwn', 'nwn'}]
-        detail_minzoom = feature['tippecanoe']['minzoom']
-        if layer == 'roads' and national and detail_minzoom > 5:
+        overview=overview_feature(feature)
+        if overview is not None:
             # Continue each way's overview until its own detailed geometry starts.
             # Paths/steps start at z13, tracks at z12, and primary roads at z7.
             # A fixed z11 cutoff left a gap for paths and early main-road legs.
             # The original way and its route metadata remain one geometry owner
             # at each zoom; never paint a separately traced route on top of it.
-            overview = dict(feature, tippecanoe={'layer': 'route_overview', 'minzoom': 5,
-                                              'maxzoom': detail_minzoom - 1})
             emit('route_overview', overview)
             stats['features_route_overview'] += 1
         stats['features_' + layer] += 1

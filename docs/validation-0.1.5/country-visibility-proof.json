@@ -1,0 +1,117 @@
+{
+  "checks": [
+    {
+      "check": "large named water area at country zoom",
+      "presentInSnapshot": true,
+      "osm_key": "relation/9351124",
+      "zooms": [
+        {
+          "zoom": 5,
+          "layer": "water",
+          "matches": 1,
+          "osm_key": "relation/9351124"
+        },
+        {
+          "zoom": 6,
+          "layer": "water",
+          "matches": 1,
+          "osm_key": "relation/9351124"
+        },
+        {
+          "zoom": 8,
+          "layer": "water",
+          "matches": 1,
+          "osm_key": "relation/9351124"
+        }
+      ]
+    },
+    {
+      "check": "named intermittent Paran river",
+      "presentInSnapshot": true,
+      "osm_key": "way/221644463",
+      "zooms": [
+        {
+          "zoom": 6,
+          "layer": "waterways",
+          "matches": 1,
+          "osm_key": "way/221644463"
+        },
+        {
+          "zoom": 8,
+          "layer": "waterways",
+          "matches": 1,
+          "osm_key": "way/221644463"
+        },
+        {
+          "zoom": 10,
+          "layer": "waterways",
+          "matches": 1,
+          "osm_key": "way/221644463"
+        },
+        {
+          "zoom": 12,
+          "layer": "waterways",
+          "matches": 1,
+          "osm_key": "way/221644463"
+        }
+      ]
+    },
+    {
+      "check": "city label at country zoom",
+      "presentInSnapshot": true,
+      "osm_key": "node/738723480",
+      "zooms": [
+        {
+          "zoom": 5,
+          "layer": "map_labels",
+          "matches": 1,
+          "osm_key": "node/738723480"
+        },
+        {
+          "zoom": 7,
+          "layer": "map_labels",
+          "matches": 1,
+          "osm_key": "node/738723480"
+        },
+        {
+          "zoom": 10,
+          "layer": "map_labels",
+          "matches": 1,
+          "osm_key": "node/738723480"
+        }
+      ]
+    },
+    {
+      "check": "ordinary track overview and detail have one owner",
+      "presentInSnapshot": true,
+      "osm_key": "way/866436621",
+      "zooms": [
+        {
+          "zoom": 10,
+          "layer": "route_overview",
+          "matches": 1,
+          "osm_key": "way/866436621"
+        },
+        {
+          "zoom": 11,
+          "layer": "route_overview",
+          "matches": 1,
+          "osm_key": "way/866436621"
+        },
+        {
+          "zoom": 12,
+          "layer": "roads",
+          "matches": 1,
+          "osm_key": "way/866436621"
+        },
+        {
+          "zoom": 14,
+          "layer": "roads",
+          "matches": 1,
+          "osm_key": "way/866436621"
+        }
+      ]
+    }
+  ],
+  "scope": "actual encoded MVT at representative points of full source geometries; no handset/GPU measurement"
+}

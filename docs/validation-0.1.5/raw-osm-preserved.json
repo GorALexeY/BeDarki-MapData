@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "path": "mapdata-app-adapter/build/collection/objects.sqlite",
+      "objects": 2426763,
+      "sha256": "cdcf6f9cb21fe6c67bd83edd552aa55dc5e7fbdd1f71ef7022be4c1ae8c1e9a6"
+    },
+    {
+      "path": "mapdata-visibility/build/collection/objects.sqlite",
+      "objects": 2426763,
+      "sha256": "cdcf6f9cb21fe6c67bd83edd552aa55dc5e7fbdd1f71ef7022be4c1ae8c1e9a6"
+    }
+  ],
+  "allOriginalObjectsUnchanged": true
+}

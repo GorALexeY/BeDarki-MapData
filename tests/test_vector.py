@@ -79,10 +79,11 @@ class VectorTest(unittest.TestCase):
             self.assertEqual(sum(map(len, layers.values())), 1)
             self.assertEqual(len(layers['route_overview']), int(z == 6))
 
-    def test_non_national_path_does_not_get_overview(self):
+    def test_non_national_path_has_single_overview_and_detail_owner(self):
         for z in (11, 12, 13):
-            self.assertFalse([f for f in self.features(z, 'route_overview')
-                              if f['properties']['osm_key'] == 'way/18'])
+            found={name:[f for f in self.features(z,name) if f['properties']['osm_key']=='way/18'] for name in ('roads','route_overview')}
+            self.assertEqual(sum(len(v) for v in found.values()),1)
+            self.assertEqual(len(found['route_overview']),int(z<13))
 
     def test_release_gate_checks_real_encoded_walking_path_handoff(self):
         with sqlite3.connect(self.root / 'collection' / 'objects.sqlite') as db:

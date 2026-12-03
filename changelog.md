@@ -1,3 +1,11 @@
+## 0.1.5 - 2026-12-03
+
+- Show large real water/landcover polygons from country scales and named waterways from z8 (rivers z6).
+- Keep towns/cities earlier; add compact ordinary-road/track/path overview with exactly one geometry owner at every zoom.
+- Preserve a generic POI anchor for OSM amenities, shops, offices, healthcare, emergency, craft and tourism outside the specific hiking categories.
+- Preserve original tags/relations, footprints and immutable release integrity checks; no roads or elevations are inferred.
+- Android 0.6.20 adds canonical water filters, direct POI cards, compact trail symbols and explicit trail-preview actions.
+
 ## 0.1.4
 
 - Точки значков POI также для зданий/площадных классов, до нарезки тайлов.
