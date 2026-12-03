@@ -28,6 +28,27 @@ def validate_repository(name):
     return metadata
 
 
+def find_draft(repository, tag):
+    # The tag endpoint addresses published releases. Drafts are listed only
+    # for the authenticated repository writer, then accessed by numeric ID.
+    matches = []
+    for page in range(1, 11):
+        entries = json.loads(gh('api', f'repos/{repository}/releases?per_page=100&page={page}'))
+        if not isinstance(entries, list):
+            raise ValueError('Unexpected releases response')
+        matches.extend(entry for entry in entries if entry.get('tag_name') == tag and entry.get('draft') is True)
+        if len(entries) < 100:
+            break
+    else:
+        raise ValueError('Release listing budget exceeded')
+    if len(matches) != 1:
+        raise ValueError('Expected exactly one draft for this map snapshot')
+    ident = matches[0].get('id')
+    if not isinstance(ident, int) or isinstance(ident, bool) or ident <= 0:
+        raise ValueError('Invalid draft release ID')
+    return json.loads(gh('api', f'repos/{repository}/releases/{ident}'))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--directory', type=Path, default=Path('dist'))
@@ -68,7 +89,9 @@ def main():
     assets = [str(a.directory / x['name']) for x in manifest['assets']] + [str(a.directory / 'manifest.json')]
     gh('release', 'upload', tag, *assets, '--repo', a.repository)
     # Confirm server-side asset sizes, then atomically expose the complete set.
-    release = json.loads(gh('api', f'repos/{a.repository}/releases/tags/{tag}'))
+    release = find_draft(a.repository, tag)
+    if release.get('tag_name') != tag or release.get('draft') is not True:
+        raise ValueError('Draft changed before verification')
     actual = {x['name']: x for x in release['assets']}
     expected = {Path(path).name: Path(path).stat().st_size for path in assets}
     if set(actual) != set(expected) or any(actual[name]['size'] != size for name, size in expected.items()):
