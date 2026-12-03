@@ -129,7 +129,8 @@ def remote_checksum():
 
 
 def inspect(path, max_age_days=7):
-    with osmium.io.Reader(str(path)) as reader:
+    # Download staging names end with .part; the payload is still OSM PBF.
+    with osmium.io.Reader(osmium.io.File(str(path), 'pbf')) as reader:
         h = reader.header()
         stamp = h.get('osmosis_replication_timestamp')
     if not stamp:
