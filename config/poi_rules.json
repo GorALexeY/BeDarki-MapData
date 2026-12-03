@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "rules_are": "Bedarki application policy, not an official OSM-to-traffic-sign standard",
+  "normalization": "Scalar string trim + lowercase; no semicolon guessing",
+  "rules": [
+    {
+      "icon_id": "poi_s92",
+      "priority": 100,
+      "when": {
+        "any": [
+          {
+            "exists": "ref:whc"
+          },
+          {
+            "all": [
+              {
+                "eq": [
+                  "heritage",
+                  "1"
+                ]
+              },
+              {
+                "in": [
+                  "heritage:operator",
+                  [
+                    "whc",
+                    "whs",
+                    "unesco"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "icon_id": "poi_s73",
+      "priority": 90,
+      "when": {
+        "in": [
+          "tourism",
+          [
+            "camp_site",
+            "caravan_site"
+          ]
+        ]
+      }
+    },
+    {
+      "icon_id": "poi_s82",
+      "priority": 85,
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "amenity",
+              "place_of_worship"
+            ]
+          },
+          {
+            "eq": [
+              "religion",
+              "jewish"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "icon_id": "poi_s83",
+      "priority": 85,
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "amenity",
+              "place_of_worship"
+            ]
+          },
+          {
+            "eq": [
+              "religion",
+              "muslim"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "icon_id": "poi_s84",
+      "priority": 85,
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "amenity",
+              "place_of_worship"
+            ]
+          },
+          {
+            "eq": [
+              "religion",
+              "druze"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "icon_id": "poi_s85",
+      "priority": 85,
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "amenity",
+              "place_of_worship"
+            ]
+          },
+          {
+            "eq": [
+              "religion",
+              "christian"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "icon_id": "poi_s87",
+      "priority": 80,
+      "when": {
+        "in": [
+          "historic",
+          [
+            "memorial",
+            "monument"
+          ]
+        ]
+      }
+    },
+    {
+      "icon_id": "poi_s81",
+      "priority": 75,
+      "when": {
+        "eq": [
+          "historic",
+          "archaeological_site"
+        ]
+      }
+    },
+    {
+      "icon_id": "poi_s104",
+      "priority": 70,
+      "when": {
+        "eq": [
+          "tourism",
+          "viewpoint"
+        ]
+      }
+    },
+    {
+      "icon_id": "poi_s105",
+      "priority": 65,
+      "when": {
+        "eq": [
+          "tourism",
+          "picnic_site"
+        ]
+      }
+    },
+    {
+      "icon_id": "poi_s86",
+      "priority": 50,
+      "when": {
+        "in": [
+          "historic",
+          [
+            "castle",
+            "fort",
+            "manor",
+            "city_gate"
+          ]
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "Do not infer a holy-site icon from religion alone. Other verified holy shrines need explicit per-object assignment.",
+    "Do not infer UNESCO status from heritage alone or from an arbitrary ref.",
+    "Do not classify generic ruins as an archaeological site without supporting data.",
+    "One picnic_table is not automatically a picnic_site.",
+    "Do not infer overnight-camping permission from a picnic site.",
+    "Historical / architectural sites not covered by the narrow baseline rules need an explicit verified assignment.",
+    "Preserve access, fee, opening_hours and temporary closures as independent information."
+  ]
+}

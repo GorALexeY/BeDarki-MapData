@@ -13,6 +13,7 @@ import mapbox_vector_tile
 from shapely.geometry import shape
 from build import verify_assets
 from common import SCHEMA, atomic_json
+from verify_mobile import verify_mobile
 
 
 def xyz(lon, lat, zoom=14):
@@ -95,6 +96,7 @@ def verify(directory, database):
         counts = {layer: count for layer, count in db.execute('SELECT layer,count(*) FROM features GROUP BY layer')}
         if counts != manifest['layers'] or not counts.get('roads') or not counts.get('poi') or not counts.get('camps'):
             raise ValueError('Missing map categories')
+        mobile_proof = verify_mobile(directory, manifest, db) if manifest.get('presentationSchema') == 'bedarki-presentation-v1' else None
         stats = Counter()
         for row, in db.execute("SELECT tags FROM objects WHERE type='way'"):
             tags = json.loads(row)
@@ -146,6 +148,7 @@ def verify(directory, database):
               'largestCompressedTileBytes': largest, 'layers': counts,
               'originalWayTagCounts': dict(stats), 'reportedTrackProbe': proof,
               'nationalPathHandoffProbe': handoff_proof,
+              'mobileComponents': mobile_proof,
               'productionReady': False,
               'remainingGates': ['Android source adapter', 'all current overlay/POI classification parity',
                                   'on-phone rendering and first-load tests', 'browser delivery CORS or same-origin free proxy']}

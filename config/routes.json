@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "match_policy": "verified_field_marking_AND_exact_relation_identity",
+  "routes": [
+    {
+      "relation_id": 10816954,
+      "icon_id": "route_sanhedrin",
+      "field_marking_verified": true,
+      "verified_on": "2026-12-02",
+      "expected_names": [
+        "Sanhedrin Trail",
+        "שביל הסנהדרין"
+      ],
+      "expected_osmc_symbol": "green:green:blue_right:red_stripe",
+      "observed_ref": null,
+      "observed_type": "route",
+      "observed_route": "hiking",
+      "data_quality_note": null,
+      "osm_url": "https://www.openstreetmap.org/relation/10816954"
+    },
+    {
+      "relation_id": 282071,
+      "icon_id": "route_israel",
+      "field_marking_verified": true,
+      "verified_on": "2026-12-02",
+      "expected_names": [
+        "Israel National Trail",
+        "שביל ישראל"
+      ],
+      "expected_osmc_symbol": "orange:orange:white_right:blue_stripe",
+      "observed_ref": null,
+      "observed_type": "route",
+      "observed_route": "hiking",
+      "data_quality_note": null,
+      "osm_url": "https://www.openstreetmap.org/relation/282071"
+    },
+    {
+      "relation_id": 568661,
+      "icon_id": "route_golan",
+      "field_marking_verified": true,
+      "verified_on": "2026-12-02",
+      "expected_names": [
+        "Golan Trail",
+        "שביל הגולן"
+      ],
+      "expected_osmc_symbol": "green:green:white_right:blue_stripe",
+      "observed_ref": null,
+      "observed_type": "route",
+      "observed_route": "hiking",
+      "data_quality_note": null,
+      "osm_url": "https://www.openstreetmap.org/relation/568661"
+    },
+    {
+      "relation_id": 5145441,
+      "icon_id": "route_kinneret",
+      "field_marking_verified": true,
+      "verified_on": "2026-12-02",
+      "expected_names": [
+        "Kinneret Trail",
+        "שביל סובב כנרת"
+      ],
+      "expected_osmc_symbol": "blue:blue:white_right:purple_stripe",
+      "observed_ref": null,
+      "observed_type": "route",
+      "observed_route": "hiking",
+      "data_quality_note": null,
+      "osm_url": "https://www.openstreetmap.org/relation/5145441"
+    },
+    {
+      "relation_id": 14730532,
+      "icon_id": "route_jerusalem",
+      "field_marking_verified": true,
+      "verified_on": "2026-12-02",
+      "expected_names": [
+        "Jerusalem Trail",
+        "שביל ירושלים"
+      ],
+      "expected_osmc_symbol": "yellow:blue:yellow_stripe",
+      "observed_ref": null,
+      "observed_type": "route",
+      "observed_route": "hiking",
+      "data_quality_note": "Verify and complete on the spot",
+      "osm_url": "https://www.openstreetmap.org/relation/14730532"
+    },
+    {
+      "relation_id": 11123868,
+      "icon_id": "route_golani",
+      "field_marking_verified": true,
+      "verified_on": "2026-12-02",
+      "expected_names": [
+        "Golani Trail",
+        "שביל גולני"
+      ],
+      "expected_osmc_symbol": "yellow:green:yellow_stripe",
+      "observed_ref": null,
+      "observed_type": "route",
+      "observed_route": "hiking",
+      "data_quality_note": null,
+      "osm_url": "https://www.openstreetmap.org/relation/11123868"
+    },
+    {
+      "relation_id": 15787317,
+      "icon_id": "route_megiddo",
+      "field_marking_verified": true,
+      "verified_on": "2026-12-02",
+      "expected_names": [
+        "Megiddo Trail",
+        "שביל מגידו"
+      ],
+      "expected_osmc_symbol": "purple:white:purple_stripe",
+      "observed_ref": null,
+      "observed_type": "route",
+      "observed_route": "hiking",
+      "data_quality_note": null,
+      "osm_url": "https://www.openstreetmap.org/relation/15787317"
+    },
+    {
+      "relation_id": 6148296,
+      "icon_id": "route_ramon",
+      "field_marking_verified": true,
+      "verified_on": "2026-12-02",
+      "expected_names": [
+        "Tour of Makhtesh Ramon",
+        "סובב מכתש רמון"
+      ],
+      "expected_osmc_symbol": "purple:white:purple_stripe",
+      "observed_ref": null,
+      "observed_type": "route",
+      "observed_route": "hiking",
+      "data_quality_note": null,
+      "osm_url": "https://www.openstreetmap.org/relation/6148296"
+    },
+    {
+      "relation_id": 7121629,
+      "icon_id": "route_springs",
+      "field_marking_verified": true,
+      "verified_on": "2026-12-02",
+      "expected_names": [
+        "Valley of Springs Trail",
+        "שביל עמק המעיינות"
+      ],
+      "expected_osmc_symbol": "orange:white:orange_stripe",
+      "observed_ref": null,
+      "observed_type": "route",
+      "observed_route": "hiking",
+      "data_quality_note": null,
+      "osm_url": "https://www.openstreetmap.org/relation/7121629"
+    },
+    {
+      "relation_id": 364191,
+      "icon_id": "route_jesus",
+      "field_marking_verified": true,
+      "verified_on": "2026-12-02",
+      "expected_names": [
+        "Jesus Trail",
+        "שביל ישו"
+      ],
+      "expected_osmc_symbol": "orange:white:orange_stripe",
+      "observed_ref": null,
+      "observed_type": "route",
+      "observed_route": "hiking",
+      "data_quality_note": null,
+      "osm_url": "https://www.openstreetmap.org/relation/364191"
+    },
+    {
+      "relation_id": 15582430,
+      "icon_id": "route_gospel",
+      "field_marking_verified": true,
+      "verified_on": "2026-12-02",
+      "expected_names": [
+        "Gospel Trail",
+        "דרך הבשורה"
+      ],
+      "expected_osmc_symbol": null,
+      "observed_ref": null,
+      "observed_type": "route",
+      "observed_route": "hiking",
+      "data_quality_note": "verify entire route, continue towards the Sea of Galilee",
+      "osm_url": "https://www.openstreetmap.org/relation/15582430"
+    }
+  ],
+  "excluded_pending_verification": [
+    {
+      "name": "שביל יזרעאל",
+      "reason": "Current relation not confirmed"
+    },
+    {
+      "name": "שביל הר הנגב",
+      "reason": "Old relation 6148872 deleted; replacement not confirmed"
+    },
+    {
+      "name": "שבילי התנך / ס-91",
+      "reason": "Directional sign confirmed; no exact verified field-marking-plus-route-relation pairing"
+    }
+  ]
+}

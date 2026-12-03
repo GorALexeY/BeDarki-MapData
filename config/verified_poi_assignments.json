@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "assignments": {
+    "way/32231475": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1040",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/32231475",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "מצדה",
+        "Masada"
+      ],
+      "physical_sign_verified": false
+    },
+    "way/816183673": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1042",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/816183673",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "אתר מורשת עולמי העיר העתיקה של עכו",
+        "Old City of Acre"
+      ],
+      "physical_sign_verified": false
+    },
+    "node/14273268634": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1096",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/node/14273268634",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "העיר הלבנה בתל אביב",
+        "White City of Tel-Aviv"
+      ],
+      "physical_sign_verified": false
+    },
+    "way/394787428": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1108-001",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/394787428",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "גן לאומי תל מגידו",
+        "Tel Megiddo National Park"
+      ],
+      "physical_sign_verified": false
+    },
+    "relation/5931545": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1108-002",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/relation/5931545",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "גן לאומי חצור",
+        "Hatzor National Park"
+      ],
+      "physical_sign_verified": false
+    },
+    "way/96320718": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1108-003",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/96320718",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "תל באר שבע",
+        "Tel Be'er Sheva"
+      ],
+      "physical_sign_verified": false
+    },
+    "relation/21452971": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1107-001",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/relation/21452971",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "דרך הבשמים",
+        "Incense Route"
+      ],
+      "physical_sign_verified": false
+    },
+    "way/219001330": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1107-002",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/219001330",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "חלוצה",
+        "Haluza"
+      ],
+      "physical_sign_verified": false
+    },
+    "way/305409531": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1107-003",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/305409531",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "ממשית",
+        "Mamshit"
+      ],
+      "physical_sign_verified": false
+    },
+    "way/89820160": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1107-004",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/89820160",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "שבטה",
+        "Shivta"
+      ],
+      "physical_sign_verified": false
+    },
+    "way/1562953714": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1393",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/1562953714",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "מערות נחל מערות",
+        "Caves of Nahal Me’arot"
+      ],
+      "physical_sign_verified": false
+    },
+    "way/1254433476": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1370",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/1254433476",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "גן לאומי בית גוברין",
+        "Beit Guvrin National Park"
+      ],
+      "physical_sign_verified": false
+    },
+    "way/1562985327": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1471",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/1562985327",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "בית שערים",
+        "Beit She'arim"
+      ],
+      "physical_sign_verified": false
+    },
+    "way/34395280": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1220-001",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/34395280",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "הגנים הבהאים",
+        "Baha'i Gardens"
+      ],
+      "physical_sign_verified": false
+    },
+    "way/1085736545": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1220-003",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/1085736545",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "Place of Revelation of the “Tablet of Carmel”"
+      ],
+      "physical_sign_verified": false
+    },
+    "way/414844166": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1220-004",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/414844166",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "בית הקברות הבהאי",
+        "Bahai Cemetery"
+      ],
+      "physical_sign_verified": false
+    },
+    "way/196025594": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1220-005",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/196025594",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "הבהג׳י",
+        "Bahjí"
+      ],
+      "physical_sign_verified": false
+    },
+    "way/816116594": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1220-006",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/816116594",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "בית עבדאללה פאשה",
+        "House of ‘Abdu’lláh Páshá"
+      ],
+      "physical_sign_verified": false
+    },
+    "way/1563134792": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1220-008",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/1563134792",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "בית עבוד",
+        "House of ‘Abbúd"
+      ],
+      "physical_sign_verified": false
+    },
+    "way/1085521372": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1220-009",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/1085521372",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "גן רידוואן",
+        "Ridvan Garden"
+      ],
+      "physical_sign_verified": false
+    },
+    "way/74058641": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "1220-011",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/way/74058641",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "גן ג'וניין",
+        "Junayn Garden"
+      ],
+      "physical_sign_verified": false
+    },
+    "relation/7880713": {
+      "icon_id": "poi_s92",
+      "unesco_record_id": "148rev",
+      "verified_on": "2026-12-03",
+      "source": "https://www.openstreetmap.org/relation/7880713",
+      "reason": "Matched to UNESCO geographical record; not a physical sign survey.",
+      "expected_names": [
+        "העיר העתיקה בירושלים וחומותיה",
+        "Old City of Jerusalem and its Walls"
+      ],
+      "physical_sign_verified": false
+    }
+  },
+  "instructions": "Reviewed feature ID + current name required by classifyPoiFeature. No recursive inheritance of heritage status to relation members."
+}

@@ -12,6 +12,7 @@ import time
 import osmium
 from shapely import from_wkb
 from common import Budget, SCHEMA, atomic_json, compact
+from presentation import render_properties
 
 POI_KEYS = {'tourism', 'historic', 'amenity', 'shop', 'office', 'emergency', 'healthcare'}
 LANDFORMS = {'valley', 'ridge', 'arete', 'cliff', 'gorge', 'saddle', 'mountain_range'}
@@ -38,6 +39,8 @@ def layer_for(tags):
         return 'barriers'
     if tags.get('aeroway'):
         return 'aeroways'
+    if tags.get('landuse') == 'military' or tags.get('military'):
+        return 'military'
     if tags.get('natural') in {'peak', 'volcano'}:
         return 'peaks'
     if tags.get('natural') in LANDFORMS:
@@ -81,7 +84,7 @@ def minzoom(layer, tags, geom_type):
         return 13
     if layer == 'places':
         return {'country': 2, 'state': 5, 'city': 6, 'town': 9, 'village': 11}.get(tags.get('place'), 13)
-    if layer in {'boundaries', 'protected'}:
+    if layer in {'boundaries', 'protected', 'military'}:
         return 7
     if layer == 'waterways':
         return 8 if tags.get('waterway') == 'river' else 12
@@ -138,7 +141,23 @@ def tile_properties(typ, ident, tags, routes):
     if routes:
         props['route_relations_json'] = compact(routes)
         props['route_count'] = len(routes)
+    props.update(render_properties(tags, routes, f'{typ}/{ident}'))
     return props
+
+
+LABEL_LAYERS = {'poi', 'camps', 'water', 'protected', 'peaks', 'places', 'landforms', 'military'}
+
+def label_feature(typ, ident, layer, geom, props):
+    # One anchor from the full geometry, including POIs tagged on buildings.
+    if not (props.get('bd_category') or props.get('bd_poi_icon') or
+            layer in LABEL_LAYERS and props.get('bd_name')):
+        return None
+    anchor = geom.representative_point()
+    return {'type': 'Feature', 'id': ident * 8 + {'node': 5, 'way': 6, 'relation': 7}[typ],
+            'geometry': {'type': 'Point', 'coordinates': [round(anchor.x, 7), round(anchor.y, 7)]},
+            'properties': dict(props, bd_source_layer=layer),
+            'tippecanoe': {'layer': 'map_labels', 'minzoom': min(12, minzoom(layer, props, 'Point'))
+                           if layer in {'poi', 'camps', 'water'} or props.get('bd_category') or props.get('bd_poi_icon') else minzoom(layer, props, 'Point')}}
 
 
 def collect(pbf, output, source, budget=None):
@@ -202,6 +221,17 @@ def collect(pbf, output, source, budget=None):
                 streams[name] = (output / (name + '.geojsonseq')).open('w', encoding='utf-8')
             streams[name].write(compact(item) + '\n')
         emit(layer, feature)
+        # A single full-geometry interior anchor, prepared before tile clipping.
+        # Labels/icons are never placed on each vertex or each clipped fragment.
+        label = label_feature(typ, ident, layer, geom, props)
+        if label is not None:
+            anchor = label['geometry']['coordinates']
+            db.execute('INSERT INTO features VALUES(?,?,?,?,?,?)',
+                       (label['id'], typ, ident, 'map_labels', compact(label['geometry']), compact(membership)))
+            db.execute('INSERT INTO feature_bounds VALUES(?,?,?,?,?)',
+                       (label['id'], anchor[0], anchor[0], anchor[1], anchor[1]))
+            emit('map_labels', label)
+            stats['features_map_labels'] += 1
         national = [r for r in membership if r['tags'].get('route') in {'hiking', 'foot'} and r['tags'].get('network') in {'iwn', 'nwn'}]
         detail_minzoom = feature['tippecanoe']['minzoom']
         if layer == 'roads' and national and detail_minzoom > 5:

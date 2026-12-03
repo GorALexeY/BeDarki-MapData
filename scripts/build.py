@@ -11,12 +11,13 @@ import time
 from common import VERSION, SCHEMA, Budget, MAX_RELEASE_ASSET, MAX_RELEASE_TOTAL, atomic_json, digest
 from collect import collect
 from fetch import fetch, inspect
+from mobile_assets import export_mobile_assets
 
 
 def builder_digest(root):
     import hashlib
     h = hashlib.sha256()
-    paths = [*root.glob('scripts/*.py'), root / 'requirements.txt', root / 'toolchain.json']
+    paths = [*root.glob('scripts/*.py'), *root.glob('config/*.json'), root / 'requirements.txt', root / 'toolchain.json']
     for path in sorted(paths):
         h.update(str(path.relative_to(root)).encode())
         h.update(path.read_bytes())
@@ -49,7 +50,7 @@ def tile(collection, target, executable, seconds=3600):
            '--attribution=© OpenStreetMap contributors',
            *[str(p) for p in paths if p.stat().st_size]]
     env = dict(os.environ, TIPPECANOE_MAX_THREADS='2')
-    cmd.insert(1, '--temporary-directory=' + str(target.parent))
+    cmd.insert(1, '--temporary-directory=' + str(target.parent.resolve()))
     process = subprocess.Popen(cmd, env=env, start_new_session=True)
     reserve = Budget(seconds=seconds)
     try:
@@ -114,6 +115,7 @@ def main():
         with gzip.GzipFile(fileobj=raw, mode='wb', filename='', mtime=0, compresslevel=6) as dst:
             shutil.copyfileobj(src, dst)
     shutil.copyfile(pbf, args.output / 'israel.osm.pbf')
+    mobile_assets = export_mobile_assets(collection / 'objects.sqlite', pbf, args.output, source)
     atomic_json(args.output / 'collection-report.json', report)
     release = 'osm-' + source['osmTimestamp'].replace(':', '').replace('-', '') + '-' + source['sha256'][:10] + '-' + fingerprint['builderSha256'][:10]
     manifest = {'schema': SCHEMA, 'builderVersion': VERSION, 'release': release,
@@ -125,9 +127,12 @@ def main():
                 'staticApkPolicy': 'retain current small static assets and themes; not part of this OSM publication',
                 'layers': report['layers'], 'maxzoom': 14, 'assets': []}
     for name, role in [('israel.pmtiles', 'vector-map'), ('objects.sqlite.gz', 'details-search-index'),
-                       ('israel.osm.pbf', 'complete-ODbL-source'), ('collection-report.json', 'audit')]:
+                       ('israel.osm.pbf', 'complete-ODbL-source'), ('collection-report.json', 'audit'), *mobile_assets]:
         path = args.output / name
         manifest['assets'].append({'name': name, 'role': role, 'bytes': path.stat().st_size, 'sha256': digest(path)})
+    manifest['presentationSchema'] = 'bedarki-presentation-v1'
+    manifest['searchSchema'] = 'bedarki-search-v1'
+    manifest['trailSchema'] = 'bedarki-trail-v1'
     verify_assets(args.output, manifest)
     manifest['buildSeconds'] = round(time.monotonic() - start, 2)
     atomic_json(candidate, manifest)
