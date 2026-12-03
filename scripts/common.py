@@ -5,9 +5,9 @@ import json
 import os
 import time
 
-VERSION = '0.1.0'
+VERSION = '0.1.1'
 SCHEMA = 'bedarki-mapdata-v1'
-SOURCE_URL = 'https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf'
+SOURCE_URL = 'https://download.openstreetmap.fr/extracts/asia/israel_and_palestine.osm.pbf'
 UA = 'BeDarki-MapData/0.1 (+https://bedarki.app)'
 MAX_SOURCE = 256 * 1024 * 1024
 MAX_RELEASE_ASSET = 1900 * 1024 * 1024

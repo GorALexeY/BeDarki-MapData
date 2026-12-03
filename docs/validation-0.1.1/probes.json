@@ -1,0 +1,21 @@
+{
+  "sampleWays": {
+    "214674031": {
+      "highway": "track",
+      "name": "באר עדה",
+      "name:en": "Beer Ada",
+      "name:he": "באר עדה",
+      "source": "GPS"
+    },
+    "866436621": {
+      "colour": "red",
+      "highway": "track",
+      "source": "GPS",
+      "tracktype": "grade2"
+    }
+  },
+  "westBankBoxNodes": 2194679,
+  "eilatBoxNodes": 207803,
+  "northernBoxNodes": 601668,
+  "nodesWithMediaRefs": 4112
+}

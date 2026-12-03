@@ -17,7 +17,7 @@ from common import SOURCE_URL, UA, MAX_SOURCE, atomic_json, digest
 
 def _check_origin(url):
     parsed = urlsplit(url)
-    if (parsed.scheme != 'https' or parsed.hostname != 'download.geofabrik.de'
+    if (parsed.scheme != 'https' or parsed.hostname != urlsplit(SOURCE_URL).hostname
             or parsed.port not in (None, 443) or parsed.username or parsed.password):
         raise ValueError('Unexpected upstream origin')
 
@@ -109,9 +109,9 @@ def _transfer(url, limit, target=None):
             if not _retryable(error):
                 raise
             mode = 'IPv4' if ipv4 else 'automatic'
-            print(f'Geofabrik connection attempt {attempt + 1}/4 ({mode}) failed: {error}', flush=True)
+            print(f'OSM source connection attempt {attempt + 1}/4 ({mode}) failed: {error}', flush=True)
             if attempt == 3:
-                raise RuntimeError('Geofabrik remains unreachable after automatic and IPv4 attempts; '
+                raise RuntimeError('OSM source remains unreachable after automatic and IPv4 attempts; '
                                    'publication stopped, previous map retained') from error
             time.sleep((1, 3, 5)[attempt])
 
@@ -122,8 +122,9 @@ def get(url, limit):
 
 def remote_checksum():
     text = get(SOURCE_URL + '.md5', 1024).decode('ascii').strip()
-    if not re.fullmatch(r'[a-fA-F0-9]{32}\s+\*?israel-and-palestine-latest.osm.pbf', text):
-        raise ValueError('Unexpected Geofabrik checksum format')
+    filename = Path(urlsplit(SOURCE_URL).path).name
+    if not re.fullmatch(r'[a-fA-F0-9]{32}\s+\*?' + re.escape(filename), text):
+        raise ValueError('Unexpected OSM source checksum format')
     return text[:32].lower()
 
 
