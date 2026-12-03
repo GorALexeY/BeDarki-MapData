@@ -125,7 +125,8 @@ def main():
                 'roadGeometryPolicy': 'one OSM way; markings in the same feature; no parallel external road source',
                 'externalUnchanged': ['terrain/DEM', 'contours derived on device', 'BRouter routing graph', 'weather/IMS radar', 'photo origins'],
                 'staticApkPolicy': 'retain current small static assets and themes; not part of this OSM publication',
-                'layers': report['layers'], 'maxzoom': 14, 'assets': []}
+                'layers': report['layers'], 'renderLayers': report['renderLayers'],
+                'renderPolicy': 'country-clipped-visible-geometry-v1', 'maxzoom': 14, 'assets': []}
     for name, role in [('israel.pmtiles', 'vector-map'), ('objects.sqlite.gz', 'details-search-index'),
                        ('israel.osm.pbf', 'complete-ODbL-source'), ('collection-report.json', 'audit'), *mobile_assets]:
         path = args.output / name

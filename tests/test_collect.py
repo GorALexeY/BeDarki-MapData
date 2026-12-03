@@ -94,8 +94,8 @@ class PipelineTest(unittest.TestCase):
                 self.assertIn('route_relations_json',road['properties'])
                 self.assertNotIn('route_relations_json',overview['properties'])
 
-    def test_non_national_path_keeps_existing_visibility(self):
-        self.assertEqual(self.features('route_overview', 18)[0]['tippecanoe'], {'layer':'route_overview','minzoom':11,'maxzoom':12})
+    def test_unmarked_path_is_deferred_at_overview_but_kept_at_close_scales(self):
+        self.assertEqual(self.features('route_overview', 18)[0]['tippecanoe'], {'layer':'route_overview','minzoom':12,'maxzoom':12})
         self.assertEqual(self.features('roads', 18)[0]['tippecanoe']['minzoom'], 13)
 
     def test_camp_polygon_retained_once(self):

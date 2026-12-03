@@ -1,0 +1,559 @@
+{
+  "scope": "Actual local 0.1.5 country archive and 0.1.7 rendered tile sample. Decode times are gzip+protobuf on the build host, not Android rendering.",
+  "before": {
+    "bytes": 400845630,
+    "largestCompressedTile": 1549260,
+    "maxzoom": 14
+  },
+  "sample": {
+    "bytes": 39957564,
+    "largestCompressedTile": 664962,
+    "maxzoom": 14
+  },
+  "probes": [
+    {
+      "place": "Eilat",
+      "tile": [
+        11,
+        1222,
+        847
+      ],
+      "before": {
+        "compressedBytes": 204880,
+        "decodedBytes": 615173,
+        "features": 5465,
+        "layers": {
+          "boundaries": 39,
+          "camps": 11,
+          "landcover": 73,
+          "landforms": 9,
+          "map_labels": 50,
+          "military": 14,
+          "places": 4,
+          "protected": 4,
+          "roads": 997,
+          "route_overview": 4113,
+          "water": 4,
+          "waterways": 147
+        },
+        "hostDecodeMs": 5.345
+      },
+      "after": {
+        "compressedBytes": 94027,
+        "decodedBytes": 238258,
+        "features": 1807,
+        "layers": {
+          "boundaries": 38,
+          "camps": 11,
+          "landcover": 70,
+          "landforms": 8,
+          "map_labels": 29,
+          "military": 14,
+          "places": 4,
+          "protected": 2,
+          "roads": 964,
+          "route_overview": 529,
+          "water": 3,
+          "waterways": 135
+        },
+        "hostDecodeMs": 2.333
+      }
+    },
+    {
+      "place": "Eilat",
+      "tile": [
+        12,
+        2445,
+        1695
+      ],
+      "before": {
+        "compressedBytes": 271321,
+        "decodedBytes": 921698,
+        "features": 6406,
+        "layers": {
+          "boundaries": 35,
+          "camps": 4,
+          "landcover": 717,
+          "landforms": 1,
+          "map_labels": 765,
+          "military": 10,
+          "places": 4,
+          "protected": 3,
+          "roads": 3299,
+          "route_overview": 1486,
+          "water": 22,
+          "waterways": 60
+        },
+        "hostDecodeMs": 6.941
+      },
+      "after": {
+        "compressedBytes": 185288,
+        "decodedBytes": 549069,
+        "features": 4316,
+        "layers": {
+          "boundaries": 35,
+          "camps": 4,
+          "landcover": 699,
+          "landforms": 1,
+          "map_labels": 110,
+          "military": 10,
+          "places": 4,
+          "protected": 2,
+          "roads": 3242,
+          "route_overview": 140,
+          "water": 13,
+          "waterways": 56
+        },
+        "hostDecodeMs": 4.292
+      }
+    },
+    {
+      "place": "Eilat",
+      "tile": [
+        14,
+        9782,
+        6782
+      ],
+      "before": {
+        "compressedBytes": 190489,
+        "decodedBytes": 649806,
+        "features": 4307,
+        "layers": {
+          "aeroways": 1,
+          "barriers": 4,
+          "boundaries": 20,
+          "buildings": 1616,
+          "details": 81,
+          "landcover": 242,
+          "map_labels": 255,
+          "other": 12,
+          "places": 9,
+          "poi": 241,
+          "protected": 1,
+          "roads": 1824,
+          "water": 1
+        },
+        "hostDecodeMs": 4.946
+      },
+      "after": {
+        "compressedBytes": 170972,
+        "decodedBytes": 435895,
+        "features": 4182,
+        "layers": {
+          "aeroways": 1,
+          "barriers": 4,
+          "boundaries": 20,
+          "buildings": 1616,
+          "details": 81,
+          "landcover": 242,
+          "map_labels": 255,
+          "places": 9,
+          "poi": 241,
+          "protected": 1,
+          "roads": 1711,
+          "water": 1
+        },
+        "hostDecodeMs": 3.322
+      }
+    },
+    {
+      "place": "Aqaba outside coverage",
+      "tile": [
+        11,
+        1223,
+        848
+      ],
+      "before": {
+        "compressedBytes": 63047,
+        "decodedBytes": 174165,
+        "features": 1472,
+        "layers": {
+          "boundaries": 8,
+          "landcover": 50,
+          "landforms": 2,
+          "map_labels": 5,
+          "places": 4,
+          "protected": 1,
+          "roads": 394,
+          "route_overview": 946,
+          "waterways": 62
+        },
+        "hostDecodeMs": 1.687
+      },
+      "after": {
+        "compressedBytes": 5665,
+        "decodedBytes": 10306,
+        "features": 8,
+        "layers": {
+          "boundaries": 8
+        },
+        "hostDecodeMs": 0.081
+      }
+    },
+    {
+      "place": "Aqaba outside coverage",
+      "tile": [
+        12,
+        2446,
+        1696
+      ],
+      "before": {
+        "compressedBytes": 65301,
+        "decodedBytes": 193460,
+        "features": 1274,
+        "layers": {
+          "landcover": 110,
+          "landforms": 2,
+          "map_labels": 338,
+          "places": 2,
+          "roads": 695,
+          "route_overview": 99,
+          "water": 4,
+          "waterways": 24
+        },
+        "hostDecodeMs": 1.403
+      },
+      "after": {
+        "compressedBytes": 0,
+        "decodedBytes": 0,
+        "features": 0,
+        "layers": {},
+        "hostDecodeMs": 0
+      }
+    },
+    {
+      "place": "Aqaba outside coverage",
+      "tile": [
+        14,
+        9785,
+        6784
+      ],
+      "before": {
+        "compressedBytes": 112323,
+        "decodedBytes": 369994,
+        "features": 2464,
+        "layers": {
+          "aeroways": 1,
+          "barriers": 26,
+          "buildings": 1249,
+          "details": 15,
+          "landcover": 48,
+          "map_labels": 264,
+          "other": 57,
+          "places": 1,
+          "poi": 251,
+          "roads": 547,
+          "water": 1,
+          "waterways": 4
+        },
+        "hostDecodeMs": 2.963
+      },
+      "after": {
+        "compressedBytes": 0,
+        "decodedBytes": 0,
+        "features": 0,
+        "layers": {},
+        "hostDecodeMs": 0
+      }
+    },
+    {
+      "place": "Beer Sheva",
+      "tile": [
+        11,
+        1221,
+        836
+      ],
+      "before": {
+        "compressedBytes": 474352,
+        "decodedBytes": 1535311,
+        "features": 13660,
+        "layers": {
+          "boundaries": 95,
+          "camps": 10,
+          "landcover": 148,
+          "landforms": 2,
+          "map_labels": 38,
+          "military": 11,
+          "places": 18,
+          "protected": 2,
+          "roads": 3165,
+          "route_overview": 9818,
+          "water": 8,
+          "waterways": 345
+        },
+        "hostDecodeMs": 12.931
+      },
+      "after": {
+        "compressedBytes": 198509,
+        "decodedBytes": 562067,
+        "features": 4895,
+        "layers": {
+          "boundaries": 95,
+          "camps": 10,
+          "landcover": 148,
+          "landforms": 2,
+          "map_labels": 37,
+          "military": 11,
+          "places": 18,
+          "protected": 2,
+          "roads": 3154,
+          "route_overview": 1065,
+          "water": 8,
+          "waterways": 345
+        },
+        "hostDecodeMs": 4.625
+      }
+    },
+    {
+      "place": "Beer Sheva",
+      "tile": [
+        12,
+        2443,
+        1673
+      ],
+      "before": {
+        "compressedBytes": 498724,
+        "decodedBytes": 1733160,
+        "features": 12684,
+        "layers": {
+          "boundaries": 86,
+          "camps": 4,
+          "landcover": 1189,
+          "landforms": 2,
+          "map_labels": 1707,
+          "military": 7,
+          "places": 4,
+          "protected": 1,
+          "roads": 6587,
+          "route_overview": 2899,
+          "water": 11,
+          "waterways": 187
+        },
+        "hostDecodeMs": 14.231
+      },
+      "after": {
+        "compressedBytes": 330631,
+        "decodedBytes": 975082,
+        "features": 8427,
+        "layers": {
+          "boundaries": 86,
+          "camps": 4,
+          "landcover": 1189,
+          "landforms": 2,
+          "map_labels": 233,
+          "military": 7,
+          "places": 4,
+          "protected": 1,
+          "roads": 6580,
+          "route_overview": 123,
+          "water": 11,
+          "waterways": 187
+        },
+        "hostDecodeMs": 8.516
+      }
+    },
+    {
+      "place": "Beer Sheva",
+      "tile": [
+        14,
+        9775,
+        6693
+      ],
+      "before": {
+        "compressedBytes": 265863,
+        "decodedBytes": 895446,
+        "features": 5807,
+        "layers": {
+          "aeroways": 1,
+          "barriers": 28,
+          "boundaries": 28,
+          "buildings": 1953,
+          "details": 4,
+          "landcover": 237,
+          "landforms": 1,
+          "map_labels": 467,
+          "military": 2,
+          "other": 243,
+          "places": 10,
+          "poi": 408,
+          "protected": 1,
+          "roads": 2413,
+          "water": 2,
+          "waterways": 9
+        },
+        "hostDecodeMs": 7.579
+      },
+      "after": {
+        "compressedBytes": 220510,
+        "decodedBytes": 556938,
+        "features": 5155,
+        "layers": {
+          "aeroways": 1,
+          "barriers": 28,
+          "boundaries": 28,
+          "buildings": 1952,
+          "details": 4,
+          "landcover": 237,
+          "landforms": 1,
+          "map_labels": 467,
+          "military": 2,
+          "places": 10,
+          "poi": 408,
+          "protected": 1,
+          "roads": 2005,
+          "water": 2,
+          "waterways": 9
+        },
+        "hostDecodeMs": 4.899
+      }
+    },
+    {
+      "place": "Tel Aviv",
+      "tile": [
+        11,
+        1221,
+        831
+      ],
+      "before": {
+        "compressedBytes": 1012974,
+        "decodedBytes": 3332311,
+        "features": 30250,
+        "layers": {
+          "boundaries": 44,
+          "camps": 21,
+          "landcover": 575,
+          "landforms": 19,
+          "map_labels": 160,
+          "military": 18,
+          "places": 16,
+          "roads": 5112,
+          "route_overview": 24204,
+          "water": 3,
+          "waterways": 78
+        },
+        "hostDecodeMs": 26.723
+      },
+      "after": {
+        "compressedBytes": 251638,
+        "decodedBytes": 750562,
+        "features": 6608,
+        "layers": {
+          "boundaries": 44,
+          "camps": 21,
+          "landcover": 575,
+          "landforms": 19,
+          "map_labels": 131,
+          "military": 18,
+          "places": 16,
+          "roads": 5037,
+          "route_overview": 666,
+          "water": 3,
+          "waterways": 78
+        },
+        "hostDecodeMs": 5.875
+      }
+    },
+    {
+      "place": "Tel Aviv",
+      "tile": [
+        12,
+        2443,
+        1662
+      ],
+      "before": {
+        "compressedBytes": 1083563,
+        "decodedBytes": 3530314,
+        "features": 23073,
+        "layers": {
+          "boundaries": 28,
+          "camps": 8,
+          "landcover": 1801,
+          "landforms": 10,
+          "map_labels": 6207,
+          "military": 15,
+          "places": 11,
+          "roads": 8160,
+          "route_overview": 6710,
+          "water": 70,
+          "waterways": 53
+        },
+        "hostDecodeMs": 27.929
+      },
+      "after": {
+        "compressedBytes": 519643,
+        "decodedBytes": 1470637,
+        "features": 11780,
+        "layers": {
+          "boundaries": 28,
+          "camps": 8,
+          "landcover": 1801,
+          "landforms": 10,
+          "map_labels": 714,
+          "military": 15,
+          "places": 11,
+          "roads": 8132,
+          "route_overview": 938,
+          "water": 70,
+          "waterways": 53
+        },
+        "hostDecodeMs": 11.911
+      }
+    },
+    {
+      "place": "Tel Aviv",
+      "tile": [
+        14,
+        9774,
+        6649
+      ],
+      "before": {
+        "compressedBytes": 714544,
+        "decodedBytes": 2731420,
+        "features": 18056,
+        "layers": {
+          "barriers": 45,
+          "boundaries": 6,
+          "buildings": 4584,
+          "details": 10,
+          "landcover": 191,
+          "map_labels": 1527,
+          "military": 1,
+          "other": 7704,
+          "places": 23,
+          "poi": 1407,
+          "roads": 2536,
+          "water": 13,
+          "waterways": 9
+        },
+        "hostDecodeMs": 21.877
+      },
+      "after": {
+        "compressedBytes": 435299,
+        "decodedBytes": 1123608,
+        "features": 9416,
+        "layers": {
+          "barriers": 45,
+          "boundaries": 6,
+          "buildings": 4583,
+          "details": 10,
+          "landcover": 191,
+          "map_labels": 1527,
+          "military": 1,
+          "places": 23,
+          "poi": 1407,
+          "roads": 1601,
+          "water": 13,
+          "waterways": 9
+        },
+        "hostDecodeMs": 9.917
+      }
+    }
+  ],
+  "coverageProof": {
+    "tilesInSample": 10518,
+    "tilesEntirelyOutsideCoverage": 0,
+    "aqabaZoom11Layers": {
+      "boundaries": 8
+    }
+  }
+}

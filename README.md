@@ -1,3 +1,7 @@
+# BeDarki MapData 0.1.7
+
+Country clipping and reduced render detail by zoom. Installation: INSTALL_0.1.7_RU.md. Prior documentation follows.
+
 # BeDarki MapData 0.1.6
 
 Country clipping and city/street search update. Upload this full source to the existing repository and run the publishing workflow. See INSTALL_0.1.6_RU.md. This archive contains source, not an already published country build.

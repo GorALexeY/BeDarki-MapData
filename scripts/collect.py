@@ -80,7 +80,7 @@ def minzoom(layer, tags, geom_type, geom=None):
         if h.startswith('secondary'):
             return 8
         if h.startswith('tertiary'):
-            return 9
+            return 10
         if h in {'track', 'service', 'residential', 'unclassified', 'living_street'}:
             return 12
         return 13
@@ -152,6 +152,38 @@ def tile_properties(typ, ident, tags, routes):
 
 
 LABEL_LAYERS = {'poi', 'camps', 'water', 'protected', 'peaks', 'places', 'landforms', 'military'}
+# Card/search tags and complete OSM membership live in the source index. Keep
+# card properties on labels and the route relation field on detailed roads.
+BUILDING_TILE_FIELDS = {'osm_id', 'osm_type', 'osm_key', 'building', 'building:part', 'name', 'name:he', 'name:en'}
+ROAD_TILE_FIELDS = {
+    'osm_id', 'osm_type', 'osm_key', 'highway', 'railway', 'name', 'name:he', 'name:en',
+    'ref', 'surface', 'smoothness', 'tracktype', 'colour', 'osmc:symbol', 'bridge', 'tunnel',
+    'layer', 'ford', 'barrier', 'oneway', 'junction', 'access', 'vehicle', 'foot', 'bicycle',
+    'motor_vehicle', 'motorcar', '4wd_only', 'sac_scale', 'trail_visibility', 'incline',
+    'route_count', 'route_relations_json'
+}
+
+
+def render_feature(feature, geometry_type):
+    layer = feature['tippecanoe']['layer']
+    props = feature['properties']
+    if layer == 'other':
+        # No layer in the Android or web style consumes this catch-all geometry.
+        # Related cards still get their single named/classified label anchor.
+        return None
+    if layer == 'roads':
+        if geometry_type not in {'LineString', 'MultiLineString'}:
+            return None
+        fields = {'bd_kind', 'bd_name', 'bd_name_he', 'bd_name_en', 'bd_link', 'bd_layer',
+                  'bd_rail', 'bd_class', 'bd_color', 'bd_colours', 'bd_supported'}
+        props = {k: v for k, v in props.items() if k in ROAD_TILE_FIELDS or k in fields
+                 or k.endswith(':conditional') or k.startswith(('bd_route_', 'bd_slot_'))}
+    elif layer == 'buildings':
+        if geometry_type not in {'Polygon', 'MultiPolygon'}:
+            return None
+        props = {k: v for k, v in props.items() if k in BUILDING_TILE_FIELDS}
+    return dict(feature, properties=props)
+
 
 def overview_feature(feature):
     """A compact view of the same way; detailed tiles and the index keep all tags."""
@@ -160,7 +192,17 @@ def overview_feature(feature):
         return None
     memberships=json.loads(props.get('route_relations_json','[]'))
     national=any(r['tags'].get('route') in {'hiking','foot'} and r['tags'].get('network') in {'iwn','nwn'} for r in memberships)
-    minimum=5 if national else 10 if props['highway'] in {'track','unclassified'} else 11
+    marked = bool(props.get('bd_colours') or props.get('bd_route_ids'))
+    highway = props['highway']
+    if national:
+        minimum = 5
+    elif marked or highway in {'track', 'unclassified'}:
+        minimum = 10 if highway in {'track', 'unclassified'} else 11
+    elif highway == 'path':
+        minimum = 12
+    else:
+        # Local streets, links and unmarked urban paths start at detail zoom.
+        return None
     if detail<=minimum:return None
     keep={'osm_type','osm_id','osm_key','highway','ref','name','name:he','name:en','surface','tracktype','colour','osmc:symbol',
           'access','foot','vehicle','motor_vehicle','motorcar','bridge','tunnel','oneway','4wd_only','sac_scale','trail_visibility',
@@ -174,11 +216,41 @@ def label_feature(typ, ident, layer, geom, props):
             layer in LABEL_LAYERS and props.get('bd_name')):
         return None
     anchor = geom.representative_point()
+    zoom = minzoom(layer, props, 'Point')
+    category = props.get('bd_category')
+    if category == 'osm_other':
+        # The app shows general businesses and services at z15 on overzoomed z14 tiles.
+        zoom = 14
+    elif category == 'parking':
+        zoom = 13
+    elif category == 'drinking_water':
+        zoom = 14
+    elif layer in {'poi', 'camps', 'water'} or category or props.get('bd_poi_icon'):
+        zoom = min(12, zoom)
     return {'type': 'Feature', 'id': ident * 8 + {'node': 5, 'way': 6, 'relation': 7}[typ],
             'geometry': {'type': 'Point', 'coordinates': [round(anchor.x, 7), round(anchor.y, 7)]},
             'properties': dict(props, bd_source_layer=layer),
-            'tippecanoe': {'layer': 'map_labels', 'minzoom': min(12, minzoom(layer, props, 'Point'))
-                           if layer in {'poi', 'camps', 'water'} or props.get('bd_category') or props.get('bd_poi_icon') else minzoom(layer, props, 'Point')}}
+            'tippecanoe': {'layer': 'map_labels', 'minzoom': zoom}}
+
+
+def clip_to_country(geom, coverage, country):
+    """Return the intersection in the original dimension, or None outside."""
+    if not country.intersects(geom):
+        return None
+    if country.covers(geom):
+        return geom
+    polygon_types = {'Polygon', 'MultiPolygon'}
+    line_types = {'LineString', 'MultiLineString'}
+    allowed = polygon_types if geom.geom_type in polygon_types else line_types
+    clipped = geom.intersection(coverage)
+    if clipped.geom_type == 'GeometryCollection':
+        from shapely.ops import unary_union
+        clipped = unary_union([part for part in clipped.geoms if part.geom_type in allowed])
+    if clipped.is_empty or (geom.geom_type in polygon_types and clipped.area == 0):
+        return None
+    if geom.geom_type in line_types and clipped.length == 0:
+        return None
+    return clipped
 
 
 def collect(pbf, output, source, budget=None):
@@ -209,6 +281,7 @@ def collect(pbf, output, source, budget=None):
     errors = []
     started = time.monotonic()
     streams = {}
+    rendered_layers = set()
 
     def round_coordinates(value):
         # OSM coordinates have 1e-7 degree precision. Remove only binary-float
@@ -221,23 +294,13 @@ def collect(pbf, output, source, budget=None):
         if geom.is_empty or not geom.is_valid:
             stats['invalid_or_empty_geometry'] += 1
             return
-        if not country.intersects(geom):
+        clipped = clip_to_country(geom, coverage, country)
+        if clipped is None:
             stats['outside_coverage'] += 1
             return
-        original_dimension=2 if geom.geom_type in ('Polygon','MultiPolygon') else 1 if geom.geom_type in ('LineString','MultiLineString') else 0
-        if not country.covers(geom):
-            geom=geom.intersection(coverage)
-            if geom.geom_type=='GeometryCollection':
-                from shapely.ops import unary_union
-                parts=[g for g in geom.geoms if g.geom_type in ('Polygon','MultiPolygon')] if area else [g for g in geom.geoms if g.geom_type in ('LineString','MultiLineString')]
-                geom=unary_union(parts)
-            if original_dimension==2 and geom.area==0 or original_dimension==1 and geom.length==0:
-                stats['outside_coverage'] += 1
-                return
+        if clipped is not geom:
             stats['clipped_to_coverage'] += 1
-        if geom.is_empty:
-            stats['empty_geometry'] += 1
-            return
+        geom = clipped
         # Do not silently repair geometry into a different geographic object.
         if not geom.is_valid:
             stats['invalid_geometry'] += 1
@@ -257,10 +320,15 @@ def collect(pbf, output, source, budget=None):
         feature = {'type': 'Feature', 'id': fid, 'geometry': geometry, 'properties': props,
                    'tippecanoe': {'layer': layer, 'minzoom': minzoom(layer, tags, geom.geom_type, geom)}}
         def emit(name, item):
+            rendered_layers.add(name)
             if name not in streams:
                 streams[name] = (output / (name + '.geojsonseq')).open('w', encoding='utf-8')
             streams[name].write(compact(item) + '\n')
-        emit(layer, feature)
+        rendered = render_feature(feature, geometry['type'])
+        if rendered is not None:
+            emit(layer, rendered)
+        else:
+            stats['not_rendered_' + layer] += 1
         # A single full-geometry interior anchor, prepared before tile clipping.
         # Labels/icons are never placed on each vertex or each clipped fragment.
         label = label_feature(typ, ident, layer, geom, props)
@@ -347,7 +415,7 @@ def collect(pbf, output, source, budget=None):
             stream.close()
         streams.clear()
         db_path.replace(output / 'objects.sqlite')
-        report = {'source': source, 'counts': dict(stats), 'layers': counts,
+        report = {'source': source, 'counts': dict(stats), 'layers': counts, 'renderLayers': sorted(rendered_layers),
                   'geometryErrorExamples': errors, 'seconds': round(time.monotonic() - started, 2),
                   'scope': 'complete regional PBF retained; index has tagged nodes, all ways/relations and valid renderable geometry',
                   'productionReady': False}

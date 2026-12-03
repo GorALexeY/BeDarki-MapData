@@ -5,7 +5,7 @@ import json
 import os
 import time
 
-VERSION = '0.1.6'
+VERSION = '0.1.7'
 SCHEMA = 'bedarki-mapdata-v1'
 SOURCE_URL = 'https://download.openstreetmap.fr/extracts/asia/israel_and_palestine.osm.pbf'
 UA = 'BeDarki-MapData/0.1 (+https://bedarki.app)'

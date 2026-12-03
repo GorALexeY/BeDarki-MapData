@@ -10,7 +10,8 @@ import sqlite3
 from pmtiles.reader import Reader, MmapSource, all_tiles
 from pmtiles.tile import Compression, TileType
 import mapbox_vector_tile
-from shapely.geometry import shape
+from shapely.geometry import box, shape
+from shapely.prepared import prep
 from build import verify_assets
 from common import SCHEMA, atomic_json
 from verify_mobile import verify_mobile
@@ -20,6 +21,16 @@ def xyz(lon, lat, zoom=14):
     n = 2**zoom
     lat = max(-85.05112878, min(85.05112878, lat))
     return zoom, max(0, min(n-1, int((lon + 180) / 360 * n))), max(0, min(n-1, int((1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n)))
+
+
+def buffered_tile_bounds(z, x, y):
+    count = 2 ** z
+    def lon(tile_x):
+        return tile_x / count * 360 - 180
+    def lat(tile_y):
+        return math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * tile_y / count))))
+    # Allow for Tippecanoe's buffer at tile edges, not separate outside tiles.
+    return lon(x - .125), lat(y + 1.125), lon(x + 1.125), lat(y - .125)
 
 
 def decoded(reader, header, zxy):
@@ -111,13 +122,21 @@ def verify(directory, database):
                 raise ValueError('Unexpected map format or zoom')
             metadata = reader.metadata()
             actual_layers = {x['id'] for x in metadata['vector_layers']}
-            if not set(counts) <= actual_layers:
+            expected_layers = set(manifest.get('renderLayers', counts))
+            if not expected_layers <= actual_layers or actual_layers - expected_layers - {'route_overview'}:
                 raise ValueError('A collected layer is absent from vector map')
             tile_count = 0
             largest = 0
+            country = None
+            if manifest.get('renderPolicy') == 'country-clipped-visible-geometry-v1':
+                path = Path(__file__).resolve().parents[1] / 'config' / 'coverage.geojson'
+                geometry = json.loads(path.read_text())['features'][0]['geometry']
+                country = prep(shape(geometry))
             # Scan stored compressed sizes, without decoding every national tile.
             for zxy, data in all_tiles(get_bytes):
                 tile_count += 1
+                if country is not None and not country.intersects(box(*buffered_tile_bounds(*zxy))):
+                    raise ValueError(f'Vector tile lies entirely outside the coverage polygon: {zxy}')
                 largest = max(largest, len(data))
                 if len(data) > 2 * 1024 * 1024:
                     raise ValueError('Tile exceeds 2 MiB delivery budget')
@@ -145,7 +164,7 @@ def verify(directory, database):
                         raise ValueError('Original track tag changed: ' + key)
                 proof.update({'tile': zxy, 'featureId': fid, 'tags': {k: tags[k] for k in ('highway','tracktype','surface','colour') if k in tags}, 'sameFeature': True})
     result = {'schema': SCHEMA, 'source': source, 'tileCount': tile_count,
-              'largestCompressedTileBytes': largest, 'layers': counts,
+              'largestCompressedTileBytes': largest, 'countryTilesChecked': tile_count if country is not None else 0, 'layers': counts,
               'originalWayTagCounts': dict(stats), 'reportedTrackProbe': proof,
               'nationalPathHandoffProbe': handoff_proof,
               'mobileComponents': mobile_proof,
