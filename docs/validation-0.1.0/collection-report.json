@@ -1,0 +1,204 @@
+{
+  "counts": {
+    "features_aeroways": 1509,
+    "features_barriers": 30117,
+    "features_boundaries": 3187,
+    "features_buildings": 1024840,
+    "features_camps": 1382,
+    "features_details": 55984,
+    "features_landcover": 101626,
+    "features_landforms": 1193,
+    "features_other": 162434,
+    "features_peaks": 1050,
+    "features_places": 5857,
+    "features_poi": 94185,
+    "features_protected": 482,
+    "features_roads": 633238,
+    "features_route_overview": 4061,
+    "features_water": 5348,
+    "features_waterways": 20190,
+    "geometry_errors": 29,
+    "indexed_features": 2142622,
+    "route_cycles": 0,
+    "source_node": 13949172,
+    "source_relation": 23316,
+    "source_way": 1761079
+  },
+  "geometryErrorExamples": [
+    {
+      "error": "invalid area (area_id=7871763)",
+      "id": 3935881,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=7871647)",
+      "id": 3935823,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=44078501)",
+      "id": 22039250,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=39867939)",
+      "id": 19933969,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=44144785)",
+      "id": 22072392,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=7871645)",
+      "id": 3935822,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=43301587)",
+      "id": 21650793,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=44865369)",
+      "id": 22432684,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=44865367)",
+      "id": 22432683,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=35686383)",
+      "id": 17843191,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=24243123)",
+      "id": 12121561,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=7871733)",
+      "id": 3935866,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=7871641)",
+      "id": 3935820,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=7871685)",
+      "id": 3935842,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=7871737)",
+      "id": 3935868,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=7871653)",
+      "id": 3935826,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=7871643)",
+      "id": 3935821,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=7871731)",
+      "id": 3935865,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=7871753)",
+      "id": 3935876,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=7871757)",
+      "id": 3935878,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=27901583)",
+      "id": 13950791,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=44865371)",
+      "id": 22432685,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=44568621)",
+      "id": 22284310,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=39838477)",
+      "id": 19919238,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=7871655)",
+      "id": 3935827,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=24243117)",
+      "id": 12121558,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=7871683)",
+      "id": 3935841,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=42839477)",
+      "id": 21419738,
+      "type": "relation"
+    },
+    {
+      "error": "invalid area (area_id=44183849)",
+      "id": 22091924,
+      "type": "relation"
+    }
+  ],
+  "layers": {
+    "aeroways": 1509,
+    "barriers": 30117,
+    "boundaries": 3187,
+    "buildings": 1024840,
+    "camps": 1382,
+    "details": 55984,
+    "landcover": 101626,
+    "landforms": 1193,
+    "other": 162434,
+    "peaks": 1050,
+    "places": 5857,
+    "poi": 94185,
+    "protected": 482,
+    "roads": 633238,
+    "water": 5348,
+    "waterways": 20190
+  },
+  "productionReady": false,
+  "scope": "complete regional PBF retained; index has tagged nodes, all ways/relations and valid renderable geometry",
+  "seconds": 507.01,
+  "source": {
+    "attribution": "© OpenStreetMap contributors",
+    "bytes": 122081265,
+    "license": "ODbL-1.0",
+    "md5": "f030f6abe3ddddf7edefbf6036772e07",
+    "osmTimestamp": "2026-12-01T20:58:13Z",
+    "sha256": "4d219e40f9b9e13d4cfdbec88ad6761e270ac6f64042503b4071d49a40258704",
+    "url": "https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf"
+  }
+}

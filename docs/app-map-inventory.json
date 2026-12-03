@@ -1,0 +1,1148 @@
+{
+  "appVersion": "0.6.17",
+  "themes": {
+    "day": {
+      "sha256": "afc62050444d257e6f60acb6ed459d9780fd0243059fd9ada1b0855610fd5d2f",
+      "layerCount": 215,
+      "sources": {
+        "baderekh-osm": {
+          "definition": {
+            "type": "vector",
+            "url": "https://vector.openstreetmap.org/shortbread_v1/tilejson.json",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "landcover",
+            "ocean",
+            "water-areas",
+            "waterways-base-fallback",
+            "country-boundary-casing",
+            "country-boundary",
+            "country-boundary-disputed",
+            "district-boundary",
+            "buildings",
+            "aeroway-base-pavement",
+            "aeroway-base-taxiways-casing",
+            "aeroway-base-taxiways",
+            "aeroway-base-runways-casing",
+            "aeroway-base-runways",
+            "trail-path-casing",
+            "trail-path",
+            "trail-pedestrian-casing",
+            "trail-pedestrian",
+            "trail-cycleway-casing",
+            "trail-cycleway",
+            "trail-steps-casing",
+            "trail-steps-rails",
+            "trail-steps-rungs",
+            "track-casing",
+            "track",
+            "trail-paved-casing",
+            "trail-paved",
+            "minor-roads-casing",
+            "minor-roads",
+            "tertiary-casing",
+            "tertiary",
+            "secondary-casing",
+            "secondary",
+            "primary-casing",
+            "primary",
+            "motorway-casing",
+            "motorway",
+            "motorway-center",
+            "railway-casing",
+            "railway",
+            "railway-sleepers",
+            "bridge-footway-deck",
+            "bridge-road-parapets",
+            "aeroway-base-ref-labels",
+            "label-places",
+            "label-streets",
+            "label-wadis-base-fallback",
+            "label-water",
+            "ocean-context"
+          ]
+        },
+        "baderekh-dem": {
+          "definition": {
+            "type": "raster-dem",
+            "tiles": [
+              "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp"
+            ],
+            "encoding": "terrarium",
+            "tileSize": 512,
+            "minzoom": 0,
+            "maxzoom": 12,
+            "bounds": [
+              33.99994,
+              29.4396,
+              35.91531,
+              33.45436
+            ],
+            "attribution": "<a href=\"https://mapterhorn.com/attribution/\">Mapterhorn terrain sources</a>"
+          },
+          "layerIds": [
+            "terrain-hillshade",
+            "terrain-local-relief"
+          ]
+        },
+        "baderekh-contours": {
+          "definition": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            }
+          },
+          "layerIds": [
+            "contours-minor",
+            "contours-major",
+            "contour-labels"
+          ]
+        },
+        "baderekh-peaks": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://topo-peaks.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "peak-icons",
+            "peak-labels"
+          ]
+        },
+        "baderekh-overlays": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-overlays.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "reserve-fill",
+            "reserve-texture",
+            "reserve-boundary",
+            "military-fill",
+            "military-hatch",
+            "military-boundary-casing",
+            "military-boundary",
+            "reserve-boundary-labels"
+          ]
+        },
+        "baderekh-overlay-labels": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-overlay-labels.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "reserve-labels",
+            "military-labels"
+          ]
+        },
+        "baderekh-routes": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-routes.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>",
+            "tolerance": 0,
+            "maxzoom": 20,
+            "buffer": 128
+          },
+          "layerIds": [
+            "waterways-river",
+            "waterways-river-seasonal",
+            "waterways-stream",
+            "waterways-stream-seasonal",
+            "waterways-minor",
+            "waterways-minor-seasonal",
+            "israel-trail-overview-halo",
+            "israel-trail-overview",
+            "israel-trail-overview-name",
+            "hiking-israel-trail-gold-casing",
+            "hiking-israel-trail-gold",
+            "hiking-golani-trail-side-casing",
+            "hiking-golani-trail-side",
+            "hiking-regional-trail-side-casing",
+            "hiking-regional-trail-side",
+            "hiking-route-overview-casing",
+            "hiking-route-overview",
+            "hiking-route-car-casing",
+            "hiking-route-car",
+            "hiking-route-car-second",
+            "hiking-route-car-third",
+            "hiking-route-4wd-casing",
+            "hiking-route-4wd",
+            "hiking-route-4wd-second",
+            "hiking-route-4wd-third",
+            "hiking-route-4wd-grade4-casing",
+            "hiking-route-4wd-grade4",
+            "hiking-route-4wd-grade4-second",
+            "hiking-route-4wd-grade4-third",
+            "hiking-route-4wd-grade5-casing",
+            "hiking-route-4wd-grade5",
+            "hiking-route-4wd-grade5-second",
+            "hiking-route-4wd-grade5-third",
+            "hiking-route-path-casing",
+            "hiking-route-path",
+            "hiking-route-path-second",
+            "hiking-route-path-third",
+            "hiking-route-foot-casing",
+            "hiking-route-foot",
+            "hiking-route-foot-second",
+            "hiking-route-foot-third",
+            "hiking-route-cycleway-casing",
+            "hiking-route-cycleway",
+            "hiking-route-cycleway-second",
+            "hiking-route-cycleway-third",
+            "hiking-route-steps-casing",
+            "hiking-route-steps-rails",
+            "hiking-route-steps-rungs",
+            "hiking-route-steps-second-rails",
+            "hiking-route-steps-second-rungs",
+            "hiking-route-steps-third-rails",
+            "hiking-route-steps-third-rungs",
+            "hiking-route-caution-casing",
+            "hiking-route-caution",
+            "hiking-route-caution-second",
+            "hiking-route-caution-third",
+            "hiking-route-high-clearance-casing",
+            "hiking-route-high-clearance",
+            "hiking-route-high-clearance-second",
+            "hiking-route-high-clearance-third",
+            "hiking-route-unknown-casing",
+            "hiking-route-unknown",
+            "hiking-route-unknown-second",
+            "hiking-route-unknown-third",
+            "hiking-route-impassable-casing",
+            "hiking-route-impassable",
+            "hiking-route-impassable-second",
+            "hiking-route-impassable-third",
+            "numbered-minor-roads-casing",
+            "numbered-minor-roads",
+            "numbered-tertiary-casing",
+            "numbered-tertiary",
+            "numbered-secondary-casing",
+            "numbered-secondary",
+            "numbered-primary-casing",
+            "numbered-primary",
+            "numbered-motorway-casing",
+            "numbered-motorway",
+            "numbered-motorway-center",
+            "hiking-route-road-casing",
+            "hiking-route-road",
+            "hiking-route-road-second",
+            "hiking-route-road-third",
+            "label-wadis",
+            "hiking-israel-trail-name",
+            "hiking-golani-trail-name",
+            "hiking-regional-trail-name",
+            "hiking-route-color-names",
+            "road-shields-overview"
+          ]
+        },
+        "baderekh-pois": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-pois-render.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "poi-points-utility",
+            "poi-points-parking",
+            "poi-points-drinking-water",
+            "poi-points-camp",
+            "poi-points-water",
+            "poi-points-attraction"
+          ]
+        },
+        "baderekh-osm-fuel": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-osm-fuel.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "poi-osm-fuel"
+          ]
+        },
+        "baderekh-map-details": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-details.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "historic-area-fill",
+            "historic-area-outline"
+          ]
+        },
+        "baderekh-aeroways": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-aeroways.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "aeroway-aprons",
+            "aeroway-buildings",
+            "aeroway-helipads",
+            "aeroway-pavement",
+            "aeroway-taxiways-casing",
+            "aeroway-taxiways",
+            "aeroway-runways-casing",
+            "aeroway-runways",
+            "aeroway-runway-end-labels",
+            "aeroway-ref-labels"
+          ]
+        },
+        "baderekh-landforms": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-landforms.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>",
+            "tolerance": 0,
+            "maxzoom": 20,
+            "buffer": 128
+          },
+          "layerIds": [
+            "quarry-fill",
+            "quarry-texture",
+            "quarry-outline",
+            "terrain-ridge-line",
+            "terrain-ridge-names",
+            "terrain-valley-names",
+            "terrain-gorge-names",
+            "terrain-canyon-names",
+            "terrain-escarpment-names",
+            "terrain-cliff-casing",
+            "terrain-cliff-line",
+            "terrain-cliff-teeth",
+            "terrain-cliff-names",
+            "terrain-point-names",
+            "quarry-names",
+            "power-line-casing",
+            "power-line",
+            "power-minor-line-casing",
+            "power-minor-line",
+            "power-tower-points",
+            "power-pole-points"
+          ]
+        },
+        "baderekh-coverage": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-coverage.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "coverage-outline-casing",
+            "coverage-outline"
+          ]
+        },
+        "baderekh-outside-mask": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-outside-mask.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "coverage-outside-mask"
+          ]
+        },
+        "baderekh-passability": {
+          "definition": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            },
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>",
+            "tolerance": 0,
+            "maxzoom": 20,
+            "buffer": 128
+          },
+          "layerIds": [
+            "passability-casing",
+            "passability-car",
+            "passability-4wd",
+            "passability-4wd-grade4",
+            "passability-4wd-grade5",
+            "passability-path",
+            "passability-foot",
+            "passability-cycleway",
+            "passability-steps-rails",
+            "passability-steps-rungs",
+            "passability-caution",
+            "passability-high-clearance",
+            "passability-unknown",
+            "passability-impassable",
+            "passability-paved-casing",
+            "passability-paved"
+          ]
+        }
+      }
+    },
+    "night": {
+      "sha256": "dbc50f151935a04730cb8cec87bf37e091aceca05de4fb0da31d4f88f8bba6f3",
+      "layerCount": 215,
+      "sources": {
+        "baderekh-osm": {
+          "definition": {
+            "type": "vector",
+            "url": "https://vector.openstreetmap.org/shortbread_v1/tilejson.json",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "landcover",
+            "ocean",
+            "water-areas",
+            "waterways-base-fallback",
+            "country-boundary-casing",
+            "country-boundary",
+            "country-boundary-disputed",
+            "district-boundary",
+            "buildings",
+            "aeroway-base-pavement",
+            "aeroway-base-taxiways-casing",
+            "aeroway-base-taxiways",
+            "aeroway-base-runways-casing",
+            "aeroway-base-runways",
+            "trail-path-casing",
+            "trail-path",
+            "trail-pedestrian-casing",
+            "trail-pedestrian",
+            "trail-cycleway-casing",
+            "trail-cycleway",
+            "trail-steps-casing",
+            "trail-steps-rails",
+            "trail-steps-rungs",
+            "track-casing",
+            "track",
+            "trail-paved-casing",
+            "trail-paved",
+            "minor-roads-casing",
+            "minor-roads",
+            "tertiary-casing",
+            "tertiary",
+            "secondary-casing",
+            "secondary",
+            "primary-casing",
+            "primary",
+            "motorway-casing",
+            "motorway",
+            "motorway-center",
+            "railway-casing",
+            "railway",
+            "railway-sleepers",
+            "bridge-footway-deck",
+            "bridge-road-parapets",
+            "aeroway-base-ref-labels",
+            "label-places",
+            "label-streets",
+            "label-wadis-base-fallback",
+            "label-water",
+            "ocean-context"
+          ]
+        },
+        "baderekh-dem": {
+          "definition": {
+            "type": "raster-dem",
+            "tiles": [
+              "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp"
+            ],
+            "encoding": "terrarium",
+            "tileSize": 512,
+            "minzoom": 0,
+            "maxzoom": 12,
+            "bounds": [
+              33.99994,
+              29.4396,
+              35.91531,
+              33.45436
+            ],
+            "attribution": "<a href=\"https://mapterhorn.com/attribution/\">Mapterhorn terrain sources</a>"
+          },
+          "layerIds": [
+            "terrain-hillshade",
+            "terrain-local-relief"
+          ]
+        },
+        "baderekh-contours": {
+          "definition": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            }
+          },
+          "layerIds": [
+            "contours-minor",
+            "contours-major",
+            "contour-labels"
+          ]
+        },
+        "baderekh-peaks": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://topo-peaks.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "peak-icons",
+            "peak-labels"
+          ]
+        },
+        "baderekh-overlays": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-overlays.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "reserve-fill",
+            "reserve-texture",
+            "reserve-boundary",
+            "military-fill",
+            "military-hatch",
+            "military-boundary-casing",
+            "military-boundary",
+            "reserve-boundary-labels"
+          ]
+        },
+        "baderekh-overlay-labels": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-overlay-labels.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "reserve-labels",
+            "military-labels"
+          ]
+        },
+        "baderekh-routes": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-routes.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>",
+            "tolerance": 0,
+            "maxzoom": 20,
+            "buffer": 128
+          },
+          "layerIds": [
+            "waterways-river",
+            "waterways-river-seasonal",
+            "waterways-stream",
+            "waterways-stream-seasonal",
+            "waterways-minor",
+            "waterways-minor-seasonal",
+            "israel-trail-overview-halo",
+            "israel-trail-overview",
+            "israel-trail-overview-name",
+            "hiking-israel-trail-gold-casing",
+            "hiking-israel-trail-gold",
+            "hiking-golani-trail-side-casing",
+            "hiking-golani-trail-side",
+            "hiking-regional-trail-side-casing",
+            "hiking-regional-trail-side",
+            "hiking-route-overview-casing",
+            "hiking-route-overview",
+            "hiking-route-car-casing",
+            "hiking-route-car",
+            "hiking-route-car-second",
+            "hiking-route-car-third",
+            "hiking-route-4wd-casing",
+            "hiking-route-4wd",
+            "hiking-route-4wd-second",
+            "hiking-route-4wd-third",
+            "hiking-route-4wd-grade4-casing",
+            "hiking-route-4wd-grade4",
+            "hiking-route-4wd-grade4-second",
+            "hiking-route-4wd-grade4-third",
+            "hiking-route-4wd-grade5-casing",
+            "hiking-route-4wd-grade5",
+            "hiking-route-4wd-grade5-second",
+            "hiking-route-4wd-grade5-third",
+            "hiking-route-path-casing",
+            "hiking-route-path",
+            "hiking-route-path-second",
+            "hiking-route-path-third",
+            "hiking-route-foot-casing",
+            "hiking-route-foot",
+            "hiking-route-foot-second",
+            "hiking-route-foot-third",
+            "hiking-route-cycleway-casing",
+            "hiking-route-cycleway",
+            "hiking-route-cycleway-second",
+            "hiking-route-cycleway-third",
+            "hiking-route-steps-casing",
+            "hiking-route-steps-rails",
+            "hiking-route-steps-rungs",
+            "hiking-route-steps-second-rails",
+            "hiking-route-steps-second-rungs",
+            "hiking-route-steps-third-rails",
+            "hiking-route-steps-third-rungs",
+            "hiking-route-caution-casing",
+            "hiking-route-caution",
+            "hiking-route-caution-second",
+            "hiking-route-caution-third",
+            "hiking-route-high-clearance-casing",
+            "hiking-route-high-clearance",
+            "hiking-route-high-clearance-second",
+            "hiking-route-high-clearance-third",
+            "hiking-route-unknown-casing",
+            "hiking-route-unknown",
+            "hiking-route-unknown-second",
+            "hiking-route-unknown-third",
+            "hiking-route-impassable-casing",
+            "hiking-route-impassable",
+            "hiking-route-impassable-second",
+            "hiking-route-impassable-third",
+            "numbered-minor-roads-casing",
+            "numbered-minor-roads",
+            "numbered-tertiary-casing",
+            "numbered-tertiary",
+            "numbered-secondary-casing",
+            "numbered-secondary",
+            "numbered-primary-casing",
+            "numbered-primary",
+            "numbered-motorway-casing",
+            "numbered-motorway",
+            "numbered-motorway-center",
+            "hiking-route-road-casing",
+            "hiking-route-road",
+            "hiking-route-road-second",
+            "hiking-route-road-third",
+            "label-wadis",
+            "hiking-israel-trail-name",
+            "hiking-golani-trail-name",
+            "hiking-regional-trail-name",
+            "hiking-route-color-names",
+            "road-shields-overview"
+          ]
+        },
+        "baderekh-pois": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-pois-render.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "poi-points-utility",
+            "poi-points-parking",
+            "poi-points-drinking-water",
+            "poi-points-camp",
+            "poi-points-water",
+            "poi-points-attraction"
+          ]
+        },
+        "baderekh-osm-fuel": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-osm-fuel.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "poi-osm-fuel"
+          ]
+        },
+        "baderekh-map-details": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-details.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "historic-area-fill",
+            "historic-area-outline"
+          ]
+        },
+        "baderekh-aeroways": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-aeroways.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "aeroway-aprons",
+            "aeroway-buildings",
+            "aeroway-helipads",
+            "aeroway-pavement",
+            "aeroway-taxiways-casing",
+            "aeroway-taxiways",
+            "aeroway-runways-casing",
+            "aeroway-runways",
+            "aeroway-runway-end-labels",
+            "aeroway-ref-labels"
+          ]
+        },
+        "baderekh-landforms": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-landforms.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>",
+            "tolerance": 0,
+            "maxzoom": 20,
+            "buffer": 128
+          },
+          "layerIds": [
+            "quarry-fill",
+            "quarry-texture",
+            "quarry-outline",
+            "terrain-ridge-line",
+            "terrain-ridge-names",
+            "terrain-valley-names",
+            "terrain-gorge-names",
+            "terrain-canyon-names",
+            "terrain-escarpment-names",
+            "terrain-cliff-casing",
+            "terrain-cliff-line",
+            "terrain-cliff-teeth",
+            "terrain-cliff-names",
+            "terrain-point-names",
+            "quarry-names",
+            "power-line-casing",
+            "power-line",
+            "power-minor-line-casing",
+            "power-minor-line",
+            "power-tower-points",
+            "power-pole-points"
+          ]
+        },
+        "baderekh-coverage": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-coverage.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "coverage-outline-casing",
+            "coverage-outline"
+          ]
+        },
+        "baderekh-outside-mask": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-outside-mask.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "coverage-outside-mask"
+          ]
+        },
+        "baderekh-passability": {
+          "definition": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            },
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>",
+            "tolerance": 0,
+            "maxzoom": 20,
+            "buffer": 128
+          },
+          "layerIds": [
+            "passability-casing",
+            "passability-car",
+            "passability-4wd",
+            "passability-4wd-grade4",
+            "passability-4wd-grade5",
+            "passability-path",
+            "passability-foot",
+            "passability-cycleway",
+            "passability-steps-rails",
+            "passability-steps-rungs",
+            "passability-caution",
+            "passability-high-clearance",
+            "passability-unknown",
+            "passability-impassable",
+            "passability-paved-casing",
+            "passability-paved"
+          ]
+        }
+      }
+    },
+    "twilight": {
+      "sha256": "7d92a240cb2ee40ec3d274cf7b5ca5c242389ecbcd9871af41fb0d18a41d66f6",
+      "layerCount": 215,
+      "sources": {
+        "baderekh-osm": {
+          "definition": {
+            "type": "vector",
+            "url": "https://vector.openstreetmap.org/shortbread_v1/tilejson.json",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "landcover",
+            "ocean",
+            "water-areas",
+            "waterways-base-fallback",
+            "country-boundary-casing",
+            "country-boundary",
+            "country-boundary-disputed",
+            "district-boundary",
+            "buildings",
+            "aeroway-base-pavement",
+            "aeroway-base-taxiways-casing",
+            "aeroway-base-taxiways",
+            "aeroway-base-runways-casing",
+            "aeroway-base-runways",
+            "trail-path-casing",
+            "trail-path",
+            "trail-pedestrian-casing",
+            "trail-pedestrian",
+            "trail-cycleway-casing",
+            "trail-cycleway",
+            "trail-steps-casing",
+            "trail-steps-rails",
+            "trail-steps-rungs",
+            "track-casing",
+            "track",
+            "trail-paved-casing",
+            "trail-paved",
+            "minor-roads-casing",
+            "minor-roads",
+            "tertiary-casing",
+            "tertiary",
+            "secondary-casing",
+            "secondary",
+            "primary-casing",
+            "primary",
+            "motorway-casing",
+            "motorway",
+            "motorway-center",
+            "railway-casing",
+            "railway",
+            "railway-sleepers",
+            "bridge-footway-deck",
+            "bridge-road-parapets",
+            "aeroway-base-ref-labels",
+            "label-places",
+            "label-streets",
+            "label-wadis-base-fallback",
+            "label-water",
+            "ocean-context"
+          ]
+        },
+        "baderekh-dem": {
+          "definition": {
+            "type": "raster-dem",
+            "tiles": [
+              "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp"
+            ],
+            "encoding": "terrarium",
+            "tileSize": 512,
+            "minzoom": 0,
+            "maxzoom": 12,
+            "bounds": [
+              33.99994,
+              29.4396,
+              35.91531,
+              33.45436
+            ],
+            "attribution": "<a href=\"https://mapterhorn.com/attribution/\">Mapterhorn terrain sources</a>"
+          },
+          "layerIds": [
+            "terrain-hillshade",
+            "terrain-local-relief"
+          ]
+        },
+        "baderekh-contours": {
+          "definition": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            }
+          },
+          "layerIds": [
+            "contours-minor",
+            "contours-major",
+            "contour-labels"
+          ]
+        },
+        "baderekh-peaks": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://topo-peaks.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "peak-icons",
+            "peak-labels"
+          ]
+        },
+        "baderekh-overlays": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-overlays.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "reserve-fill",
+            "reserve-texture",
+            "reserve-boundary",
+            "military-fill",
+            "military-hatch",
+            "military-boundary-casing",
+            "military-boundary",
+            "reserve-boundary-labels"
+          ]
+        },
+        "baderekh-overlay-labels": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-overlay-labels.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "reserve-labels",
+            "military-labels"
+          ]
+        },
+        "baderekh-routes": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-routes.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>",
+            "tolerance": 0,
+            "maxzoom": 20,
+            "buffer": 128
+          },
+          "layerIds": [
+            "waterways-river",
+            "waterways-river-seasonal",
+            "waterways-stream",
+            "waterways-stream-seasonal",
+            "waterways-minor",
+            "waterways-minor-seasonal",
+            "israel-trail-overview-halo",
+            "israel-trail-overview",
+            "israel-trail-overview-name",
+            "hiking-israel-trail-gold-casing",
+            "hiking-israel-trail-gold",
+            "hiking-golani-trail-side-casing",
+            "hiking-golani-trail-side",
+            "hiking-regional-trail-side-casing",
+            "hiking-regional-trail-side",
+            "hiking-route-overview-casing",
+            "hiking-route-overview",
+            "hiking-route-car-casing",
+            "hiking-route-car",
+            "hiking-route-car-second",
+            "hiking-route-car-third",
+            "hiking-route-4wd-casing",
+            "hiking-route-4wd",
+            "hiking-route-4wd-second",
+            "hiking-route-4wd-third",
+            "hiking-route-4wd-grade4-casing",
+            "hiking-route-4wd-grade4",
+            "hiking-route-4wd-grade4-second",
+            "hiking-route-4wd-grade4-third",
+            "hiking-route-4wd-grade5-casing",
+            "hiking-route-4wd-grade5",
+            "hiking-route-4wd-grade5-second",
+            "hiking-route-4wd-grade5-third",
+            "hiking-route-path-casing",
+            "hiking-route-path",
+            "hiking-route-path-second",
+            "hiking-route-path-third",
+            "hiking-route-foot-casing",
+            "hiking-route-foot",
+            "hiking-route-foot-second",
+            "hiking-route-foot-third",
+            "hiking-route-cycleway-casing",
+            "hiking-route-cycleway",
+            "hiking-route-cycleway-second",
+            "hiking-route-cycleway-third",
+            "hiking-route-steps-casing",
+            "hiking-route-steps-rails",
+            "hiking-route-steps-rungs",
+            "hiking-route-steps-second-rails",
+            "hiking-route-steps-second-rungs",
+            "hiking-route-steps-third-rails",
+            "hiking-route-steps-third-rungs",
+            "hiking-route-caution-casing",
+            "hiking-route-caution",
+            "hiking-route-caution-second",
+            "hiking-route-caution-third",
+            "hiking-route-high-clearance-casing",
+            "hiking-route-high-clearance",
+            "hiking-route-high-clearance-second",
+            "hiking-route-high-clearance-third",
+            "hiking-route-unknown-casing",
+            "hiking-route-unknown",
+            "hiking-route-unknown-second",
+            "hiking-route-unknown-third",
+            "hiking-route-impassable-casing",
+            "hiking-route-impassable",
+            "hiking-route-impassable-second",
+            "hiking-route-impassable-third",
+            "numbered-minor-roads-casing",
+            "numbered-minor-roads",
+            "numbered-tertiary-casing",
+            "numbered-tertiary",
+            "numbered-secondary-casing",
+            "numbered-secondary",
+            "numbered-primary-casing",
+            "numbered-primary",
+            "numbered-motorway-casing",
+            "numbered-motorway",
+            "numbered-motorway-center",
+            "hiking-route-road-casing",
+            "hiking-route-road",
+            "hiking-route-road-second",
+            "hiking-route-road-third",
+            "label-wadis",
+            "hiking-israel-trail-name",
+            "hiking-golani-trail-name",
+            "hiking-regional-trail-name",
+            "hiking-route-color-names",
+            "road-shields-overview"
+          ]
+        },
+        "baderekh-pois": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-pois-render.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "poi-points-utility",
+            "poi-points-parking",
+            "poi-points-drinking-water",
+            "poi-points-camp",
+            "poi-points-water",
+            "poi-points-attraction"
+          ]
+        },
+        "baderekh-osm-fuel": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-osm-fuel.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "poi-osm-fuel"
+          ]
+        },
+        "baderekh-map-details": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-details.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "historic-area-fill",
+            "historic-area-outline"
+          ]
+        },
+        "baderekh-aeroways": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-aeroways.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "aeroway-aprons",
+            "aeroway-buildings",
+            "aeroway-helipads",
+            "aeroway-pavement",
+            "aeroway-taxiways-casing",
+            "aeroway-taxiways",
+            "aeroway-runways-casing",
+            "aeroway-runways",
+            "aeroway-runway-end-labels",
+            "aeroway-ref-labels"
+          ]
+        },
+        "baderekh-landforms": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-landforms.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>",
+            "tolerance": 0,
+            "maxzoom": 20,
+            "buffer": 128
+          },
+          "layerIds": [
+            "quarry-fill",
+            "quarry-texture",
+            "quarry-outline",
+            "terrain-ridge-line",
+            "terrain-ridge-names",
+            "terrain-valley-names",
+            "terrain-gorge-names",
+            "terrain-canyon-names",
+            "terrain-escarpment-names",
+            "terrain-cliff-casing",
+            "terrain-cliff-line",
+            "terrain-cliff-teeth",
+            "terrain-cliff-names",
+            "terrain-point-names",
+            "quarry-names",
+            "power-line-casing",
+            "power-line",
+            "power-minor-line-casing",
+            "power-minor-line",
+            "power-tower-points",
+            "power-pole-points"
+          ]
+        },
+        "baderekh-coverage": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-coverage.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "coverage-outline-casing",
+            "coverage-outline"
+          ]
+        },
+        "baderekh-outside-mask": {
+          "definition": {
+            "type": "geojson",
+            "data": "asset://map-outside-mask.geojson",
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+          },
+          "layerIds": [
+            "coverage-outside-mask"
+          ]
+        },
+        "baderekh-passability": {
+          "definition": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            },
+            "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>",
+            "tolerance": 0,
+            "maxzoom": 20,
+            "buffer": 128
+          },
+          "layerIds": [
+            "passability-casing",
+            "passability-car",
+            "passability-4wd",
+            "passability-4wd-grade4",
+            "passability-4wd-grade5",
+            "passability-path",
+            "passability-foot",
+            "passability-cycleway",
+            "passability-steps-rails",
+            "passability-steps-rungs",
+            "passability-caution",
+            "passability-high-clearance",
+            "passability-unknown",
+            "passability-impassable",
+            "passability-paved-casing",
+            "passability-paved"
+          ]
+        }
+      }
+    }
+  }
+}

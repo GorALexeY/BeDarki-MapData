@@ -1,0 +1,5 @@
+osmium==4.3.2
+shapely==2.1.2
+pmtiles==3.5.0
+mapbox-vector-tile==2.2.0
+PyYAML==6.0.3

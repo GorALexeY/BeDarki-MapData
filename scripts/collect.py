@@ -1,0 +1,298 @@
+"""Lossless source + spatial index + presentation-neutral vector features.
+
+Original tags and relation roles are retained. No passability is invented.
+A road and its route-membership metadata have one way geometry.
+"""
+import argparse
+from collections import Counter, defaultdict
+import json
+from pathlib import Path
+import sqlite3
+import time
+import osmium
+from shapely import from_wkb
+from common import Budget, SCHEMA, atomic_json, compact
+
+POI_KEYS = {'tourism', 'historic', 'amenity', 'shop', 'office', 'emergency', 'healthcare'}
+LANDFORMS = {'valley', 'ridge', 'arete', 'cliff', 'gorge', 'saddle', 'mountain_range'}
+AREAL_KEYS = {'building', 'landuse', 'boundary', 'leisure', 'water', 'area:highway'}
+AREAL_NATURAL = {'water', 'wood', 'scrub', 'heath', 'grassland', 'sand', 'wetland', 'bare_rock', 'scree', 'shingle', 'beach', 'glacier'}
+
+
+def area_expected(tags):
+    if tags.get('area') == 'no':
+        return False
+    if tags.get('area') == 'yes':
+        return True
+    if tags.get('highway') or tags.get('railway'):
+        return False
+    return (bool(AREAL_KEYS.intersection(tags)) or tags.get('natural') in AREAL_NATURAL
+            or tags.get('tourism') in {'camp_site', 'caravan_site', 'picnic_site'}
+            or tags.get('amenity') in {'parking', 'school', 'hospital', 'place_of_worship', 'grave_yard'})
+
+
+def layer_for(tags):
+    if tags.get('highway') or tags.get('railway'):
+        return 'roads'
+    if tags.get('barrier'):
+        return 'barriers'
+    if tags.get('aeroway'):
+        return 'aeroways'
+    if tags.get('natural') in {'peak', 'volcano'}:
+        return 'peaks'
+    if tags.get('natural') in LANDFORMS:
+        return 'landforms'
+    if tags.get('place'):
+        return 'places'
+    if tags.get('tourism') in {'camp_site', 'caravan_site', 'picnic_site'}:
+        return 'camps'
+    if tags.get('boundary') == 'protected_area' or tags.get('leisure') == 'nature_reserve':
+        return 'protected'
+    if tags.get('boundary'):
+        return 'boundaries'
+    if tags.get('waterway') and tags.get('waterway') != 'waterfall':
+        return 'waterways'
+    if tags.get('natural') in {'water', 'waterhole', 'spring', 'hot_spring'} or tags.get('water'):
+        return 'water'
+    if tags.get('building'):
+        return 'buildings'
+    if POI_KEYS.intersection(tags) or tags.get('man_made') in {'water_well', 'water_tap', 'cistern'}:
+        return 'poi'
+    if tags.get('landuse') or tags.get('natural') in AREAL_NATURAL or tags.get('leisure'):
+        return 'landcover'
+    if tags.get('power') or tags.get('man_made'):
+        return 'details'
+    return 'other'
+
+
+def minzoom(layer, tags, geom_type):
+    if layer == 'roads':
+        h = tags.get('highway', '')
+        if h.startswith(('motorway', 'trunk')):
+            return 5
+        if h.startswith('primary'):
+            return 7
+        if h.startswith('secondary'):
+            return 8
+        if h.startswith('tertiary'):
+            return 9
+        if h in {'track', 'service', 'residential', 'unclassified', 'living_street'}:
+            return 12
+        return 13
+    if layer == 'places':
+        return {'country': 2, 'state': 5, 'city': 6, 'town': 9, 'village': 11}.get(tags.get('place'), 13)
+    if layer in {'boundaries', 'protected'}:
+        return 7
+    if layer == 'waterways':
+        return 8 if tags.get('waterway') == 'river' else 12
+    if layer in {'water', 'landcover', 'landforms'}:
+        return 10
+    if layer == 'buildings':
+        return 14
+    if layer == 'peaks':
+        return 13
+    if layer == 'camps':
+        return 11
+    return 13
+
+
+def route_index(pbf):
+    """Traverse nested route relations with cycle detection; keep roles and tags."""
+    relations = {}
+    class Read(osmium.SimpleHandler):
+        def relation(self, r):
+            if r.tags.get('type') in {'route', 'superroute'} and r.tags.get('route') in {'hiking', 'foot', 'road', 'bicycle', 'mtb', 'horse'}:
+                relations[r.id] = {'id': r.id, 'tags': dict(r.tags),
+                                   'members': [(m.type, m.ref, m.role) for m in r.members]}
+    Read().apply_file(str(pbf))
+    by_way = defaultdict(dict)
+    cycles = set()
+    for root in relations.values():
+        stack = [(root['id'], frozenset())]
+        visited = set()
+        while stack:
+            ident, ancestors = stack.pop()
+            if ident in ancestors:
+                cycles.add(ident)
+                continue
+            if ident in visited:
+                continue
+            visited.add(ident)
+            child = relations.get(ident)
+            if child is None:
+                continue
+            for typ, ref, role in child['members']:
+                if typ == 'w':
+                    value = by_way[ref].setdefault(root['id'], {'id': root['id'], 'tags': root['tags'], 'roles': []})
+                    if role not in value['roles']:
+                        value['roles'].append(role)
+                elif typ == 'r':
+                    stack.append((ref, ancestors | {ident}))
+    return {way: [routes[k] for k in sorted(routes)] for way, routes in by_way.items()}, len(cycles)
+
+
+def tile_properties(typ, ident, tags, routes):
+    props = dict(tags)
+    # Reserved fields cannot be overwritten by arbitrary OSM tag keys.
+    props.update({'osm_type': typ, 'osm_id': ident, 'osm_key': f'{typ}/{ident}'})
+    if routes:
+        props['route_relations_json'] = compact(routes)
+        props['route_count'] = len(routes)
+    return props
+
+
+def collect(pbf, output, source, budget=None):
+    budget = budget or Budget()
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    db_path = output / 'objects.sqlite.part'
+    db_path.unlink(missing_ok=True)
+    db = sqlite3.connect(db_path)
+    db.executescript('''
+        PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA cache_size=-32768;
+        CREATE TABLE metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+        CREATE TABLE objects(type TEXT NOT NULL, id INTEGER NOT NULL, tags TEXT NOT NULL,
+            refs TEXT, version INTEGER NOT NULL, timestamp TEXT, PRIMARY KEY(type,id)) WITHOUT ROWID;
+        CREATE TABLE features(fid INTEGER PRIMARY KEY, type TEXT NOT NULL, osm_id INTEGER NOT NULL,
+            layer TEXT NOT NULL, geometry TEXT NOT NULL, route_relations TEXT NOT NULL);
+        CREATE VIRTUAL TABLE feature_bounds USING rtree(fid,minx,maxx,miny,maxy);
+        CREATE INDEX features_osm ON features(type,osm_id);
+        CREATE INDEX features_layer ON features(layer);
+    ''')
+    db.execute('INSERT INTO metadata VALUES (?,?)', ('source', compact(source)))
+    db.execute('INSERT INTO metadata VALUES (?,?)', ('schema', SCHEMA))
+    factory = osmium.geom.WKBFactory()
+    routes, cycle_count = route_index(pbf)
+    stats = Counter(route_cycles=cycle_count)
+    errors = []
+    started = time.monotonic()
+    streams = {}
+
+    def round_coordinates(value):
+        # OSM coordinates have 1e-7 degree precision. Remove only binary-float
+        # serialization tails; no geographic simplification happens here.
+        if isinstance(value, list):
+            return [round_coordinates(v) for v in value]
+        return round(value, 7) if isinstance(value, float) else value
+
+    def write_feature(typ, ident, tags, geom, area=False):
+        if geom.is_empty:
+            stats['empty_geometry'] += 1
+            return
+        # Do not silently repair geometry into a different geographic object.
+        if not geom.is_valid:
+            stats['invalid_geometry'] += 1
+            if len(errors) < 50:
+                errors.append({'type': typ, 'id': ident, 'error': 'invalid_geometry'})
+            return
+        code = {'node': 1, 'way': 3 if area else 2, 'relation': 4}[typ]
+        fid = ident * 8 + code
+        layer = layer_for(tags)
+        membership = routes.get(ident, []) if typ == 'way' else []
+        geometry = json.loads(__import__('shapely').to_geojson(geom))
+        geometry['coordinates'] = round_coordinates(geometry['coordinates'])
+        db.execute('INSERT INTO features VALUES(?,?,?,?,?,?)', (fid, typ, ident, layer, compact(geometry), compact(membership)))
+        x0, y0, x1, y1 = geom.bounds
+        db.execute('INSERT INTO feature_bounds VALUES(?,?,?,?,?)', (fid, x0, x1, y0, y1))
+        props = tile_properties(typ, ident, tags, membership)
+        feature = {'type': 'Feature', 'id': fid, 'geometry': geometry, 'properties': props,
+                   'tippecanoe': {'layer': layer, 'minzoom': minzoom(layer, tags, geom.geom_type)}}
+        def emit(name, item):
+            if name not in streams:
+                streams[name] = (output / (name + '.geojsonseq')).open('w', encoding='utf-8')
+            streams[name].write(compact(item) + '\n')
+        emit(layer, feature)
+        national = [r for r in membership if r['tags'].get('route') in {'hiking', 'foot'} and r['tags'].get('network') in {'iwn', 'nwn'}]
+        if layer == 'roads' and national and feature['tippecanoe']['minzoom'] >= 12:
+            # Detail and overview zoom ranges do not overlap. Never use a
+            # separately simplified relation to paint markings over close roads.
+            overview = dict(feature, tippecanoe={'layer': 'route_overview', 'minzoom': 5, 'maxzoom': 11})
+            emit('route_overview', overview)
+            stats['features_route_overview'] += 1
+        stats['features_' + layer] += 1
+
+    def geometry_error(typ, ident, error):
+        stats['geometry_errors'] += 1
+        if len(errors) < 50:
+            errors.append({'type': typ, 'id': ident, 'error': str(error)[:200]})
+
+    class Handler(osmium.SimpleHandler):
+        def store(self, typ, obj, refs=None):
+            tags = dict(obj.tags)
+            stats['source_' + typ] += 1
+            if typ != 'node' or tags:
+                db.execute('INSERT INTO objects VALUES(?,?,?,?,?,?)',
+                           (typ, obj.id, compact(tags), compact(refs) if refs is not None else None,
+                            obj.version, str(obj.timestamp)))
+            total = sum(stats.get('source_' + k, 0) for k in ('node', 'way', 'relation'))
+            if total % 100000 == 0:
+                db.commit()
+                budget.check(output)
+            return tags
+
+        def node(self, node):
+            tags = self.store('node', node)
+            if tags:
+                try:
+                    write_feature('node', node.id, tags, from_wkb(factory.create_point(node)))
+                except (osmium.InvalidLocationError, RuntimeError) as error:
+                    geometry_error('node', node.id, error)
+
+        def way(self, way):
+            tags = self.store('way', way, [n.ref for n in way.nodes])
+            if not tags or (way.is_closed() and area_expected(tags)):
+                return
+            try:
+                write_feature('way', way.id, tags, from_wkb(factory.create_linestring(way)))
+            except (osmium.InvalidLocationError, RuntimeError) as error:
+                geometry_error('way', way.id, error)
+
+        def relation(self, relation):
+            self.store('relation', relation, [[m.type, m.ref, m.role] for m in relation.members])
+
+        def area(self, area):
+            tags = dict(area.tags)
+            if not tags or (area.from_way() and not area_expected(tags)):
+                return
+            typ = 'way' if area.from_way() else 'relation'
+            try:
+                write_feature(typ, area.orig_id(), tags, from_wkb(factory.create_multipolygon(area)), area=True)
+            except (osmium.InvalidLocationError, RuntimeError) as error:
+                geometry_error(typ, area.orig_id(), error)
+
+    try:
+        Handler().apply_file(str(pbf), locations=True, idx='sparse_file_array,' + str(output / 'node-locations.idx'))
+        db.commit()
+        if db.execute('PRAGMA quick_check').fetchone()[0] != 'ok':
+            raise ValueError('SQLite integrity check failed')
+        counts = {r[0]: r[1] for r in db.execute('SELECT layer,count(*) FROM features GROUP BY layer')}
+        stats['indexed_features'] = sum(counts.values())
+        # Missing relation members are expected at the regional cut. They are
+        # counted, never replaced by guessed straight lines.
+        db.close()
+        db = None
+        for stream in streams.values():
+            stream.close()
+        streams.clear()
+        db_path.replace(output / 'objects.sqlite')
+        report = {'source': source, 'counts': dict(stats), 'layers': counts,
+                  'geometryErrorExamples': errors, 'seconds': round(time.monotonic() - started, 2),
+                  'scope': 'complete regional PBF retained; index has tagged nodes, all ways/relations and valid renderable geometry',
+                  'productionReady': False}
+        atomic_json(output / 'collection-report.json', report)
+        return report
+    finally:
+        for stream in streams.values():
+            stream.close()
+        if db is not None:
+            db.close()
+        (output / 'node-locations.idx').unlink(missing_ok=True)
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--pbf', type=Path, required=True)
+    p.add_argument('--source', type=Path, required=True)
+    p.add_argument('--output', type=Path, required=True)
+    a = p.parse_args()
+    collect(a.pbf, a.output, json.loads(a.source.read_text()))

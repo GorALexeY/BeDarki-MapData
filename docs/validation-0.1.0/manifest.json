@@ -1,0 +1,72 @@
+{
+  "assets": [
+    {
+      "bytes": 294033537,
+      "name": "israel.pmtiles",
+      "role": "vector-map",
+      "sha256": "787531d5fe84138a0d283c491d83216e36c2e581d75eb047c5d643273b2fe3de"
+    },
+    {
+      "bytes": 357348903,
+      "name": "objects.sqlite.gz",
+      "role": "details-search-index",
+      "sha256": "691f20df37017ddf08ada11fa7b93836e851246cbc9135f8bda452e1eb560c66"
+    },
+    {
+      "bytes": 122081265,
+      "name": "israel.osm.pbf",
+      "role": "complete-ODbL-source",
+      "sha256": "4d219e40f9b9e13d4cfdbec88ad6761e270ac6f64042503b4071d49a40258704"
+    },
+    {
+      "bytes": 4827,
+      "name": "collection-report.json",
+      "role": "audit",
+      "sha256": "e7154bc3c66655fed2d538ca8cfb076f40059a6180807afb56b0a02c086aa6f9"
+    }
+  ],
+  "buildSeconds": 739.28,
+  "builderSha256": "b363c5dc37f38be7fc5a8f5cee2da87864ae50fac3cd2bf126f2ce61c5c9d3ce",
+  "builderVersion": "0.1.0",
+  "externalUnchanged": [
+    "terrain/DEM",
+    "contours derived on device",
+    "BRouter routing graph",
+    "weather/IMS radar",
+    "photo origins"
+  ],
+  "layers": {
+    "aeroways": 1509,
+    "barriers": 30117,
+    "boundaries": 3187,
+    "buildings": 1024840,
+    "camps": 1382,
+    "details": 55984,
+    "landcover": 101626,
+    "landforms": 1193,
+    "other": 162434,
+    "peaks": 1050,
+    "places": 5857,
+    "poi": 94185,
+    "protected": 482,
+    "roads": 633238,
+    "water": 5348,
+    "waterways": 20190
+  },
+  "maxzoom": 14,
+  "productionReady": false,
+  "release": "osm-20261201T205813Z-4d219e40f9-b363c5dc37",
+  "requiresAppAdapter": true,
+  "roadGeometryPolicy": "one OSM way; markings in the same feature; no parallel external road source",
+  "schema": "bedarki-mapdata-v1",
+  "source": {
+    "attribution": "© OpenStreetMap contributors",
+    "bytes": 122081265,
+    "license": "ODbL-1.0",
+    "md5": "f030f6abe3ddddf7edefbf6036772e07",
+    "osmTimestamp": "2026-12-01T20:58:13Z",
+    "sha256": "4d219e40f9b9e13d4cfdbec88ad6761e270ac6f64042503b4071d49a40258704",
+    "url": "https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf"
+  },
+  "staticApkPolicy": "retain current small static assets and themes; not part of this OSM publication"
+}

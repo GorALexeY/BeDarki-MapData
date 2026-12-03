@@ -1,0 +1,36 @@
+test_asphalt_not_overwritten_or_guessed_grade (test_collect.PipelineTest.test_asphalt_not_overwritten_or_guessed_grade) ... ok
+test_camp_polygon_retained_once (test_collect.PipelineTest.test_camp_polygon_retained_once) ... ok
+test_closed_road_stays_line (test_collect.PipelineTest.test_closed_road_stays_line) ... ok
+test_cycle_terminates (test_collect.PipelineTest.test_cycle_terminates) ... ok
+test_grade2_does_not_invent_surface_or_permission (test_collect.PipelineTest.test_grade2_does_not_invent_surface_or_permission) ... ok
+test_integrity_and_spatial_query (test_collect.PipelineTest.test_integrity_and_spatial_query) ... ok
+test_media_link_preserved_no_photo_download (test_collect.PipelineTest.test_media_link_preserved_no_photo_download) ... ok
+test_non_osm_not_fabricated (test_collect.PipelineTest.test_non_osm_not_fabricated) ... ok
+test_overview_exact_geometry_and_nonoverlap (test_collect.PipelineTest.test_overview_exact_geometry_and_nonoverlap) ... ok
+test_regional_coverage_does_not_clip_west_bank (test_collect.PipelineTest.test_regional_coverage_does_not_clip_west_bank) ... ok
+test_reserved_tag_collision_kept_in_raw_index (test_collect.PipelineTest.test_reserved_tag_collision_kept_in_raw_index) ... ok
+test_same_way_geometry_for_road_and_marking (test_collect.PipelineTest.test_same_way_geometry_for_road_and_marking) ... ok
+test_unsealed_and_asphalt_tracks_same_data_layer (test_collect.PipelineTest.test_unsealed_and_asphalt_tracks_same_data_layer) ... ok
+test_valley_keeps_name_and_shape_without_design (test_collect.PipelineTest.test_valley_keeps_name_and_shape_without_design) ... ok
+test_way_node_refs_and_relation_roles_preserved (test_collect.PipelineTest.test_way_node_refs_and_relation_roles_preserved) ... ok
+test_builder_profile_change_forces_rebuild (test_release.ReleaseTest.test_builder_profile_change_forces_rebuild) ... ok
+test_corrupt_same_size_rejected (test_release.ReleaseTest.test_corrupt_same_size_rejected) ... ok
+test_no_publish_switch_causes_no_write (test_release.ReleaseTest.test_no_publish_switch_causes_no_write) ... ok
+test_only_standard_public_runner_and_no_paid_storage (test_release.ReleaseTest.test_only_standard_public_runner_and_no_paid_storage) ... ok
+test_partial_download_rejected (test_release.ReleaseTest.test_partial_download_rejected) ... ok
+test_private_repo_rejected (test_release.ReleaseTest.test_private_repo_rejected) ... ok
+test_resource_guard_fails_closed (test_release.ReleaseTest.test_resource_guard_fails_closed) ... ok
+test_traversal_rejected (test_release.ReleaseTest.test_traversal_rejected) ... ok
+test_upload_failure_never_exposes_draft (test_release.ReleaseTest.test_upload_failure_never_exposes_draft) ... ok
+test_wrong_repository_rejected (test_release.ReleaseTest.test_wrong_repository_rejected) ... ok
+test_asphalt_colour_and_relation_remain_one_vector_feature (test_vector.VectorTest.test_asphalt_colour_and_relation_remain_one_vector_feature) ... ok
+test_camp_polygon_survives_real_mvt_encoding (test_vector.VectorTest.test_camp_polygon_survives_real_mvt_encoding) ... ok
+test_grade_survives_real_mvt_encoding (test_vector.VectorTest.test_grade_survives_real_mvt_encoding) ... ok
+test_vector_overview_and_detail_zooms_do_not_overlap (test_vector.VectorTest.test_vector_overview_and_detail_zooms_do_not_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 2.134s
+
+OK
+{"repository": "owner/BeDarki-MapData", "release": "osm-20261201T000000Z-1234567890-abcdef1234", "candidate": true, "publishRequested": false, "assetCount": 2}
+{"repository": "owner/BeDarki-MapData", "release": "osm-20261201T000000Z-1234567890-abcdef1234", "candidate": true, "publishRequested": true, "assetCount": 2}
