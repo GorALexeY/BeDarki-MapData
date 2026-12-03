@@ -1,0 +1,98 @@
+{
+  "largestCompressedTileBytes": 1176923,
+  "layers": {
+    "aeroways": 1835,
+    "barriers": 30908,
+    "boundaries": 3827,
+    "buildings": 1206859,
+    "camps": 1455,
+    "details": 60292,
+    "landcover": 107688,
+    "landforms": 1270,
+    "other": 165677,
+    "peaks": 1178,
+    "places": 6692,
+    "poi": 96184,
+    "protected": 488,
+    "roads": 680179,
+    "water": 5854,
+    "waterways": 23141
+  },
+  "nationalPathHandoffProbe": {
+    "osmWay": 24534995,
+    "presentInSnapshot": true,
+    "zooms": [
+      {
+        "layer": "route_overview",
+        "matches": 1,
+        "tile": [
+          11,
+          1222,
+          828
+        ]
+      },
+      {
+        "layer": "route_overview",
+        "matches": 1,
+        "tile": [
+          12,
+          2445,
+          1656
+        ]
+      },
+      {
+        "layer": "roads",
+        "matches": 1,
+        "tile": [
+          13,
+          4890,
+          3313
+        ]
+      }
+    ]
+  },
+  "originalWayTagCounts": {
+    "access": 14175,
+    "bridge": 6049,
+    "colour": 12340,
+    "ford": 203,
+    "highway": 589415,
+    "osmc:symbol": 21,
+    "surface": 136135,
+    "tracktype": 8666
+  },
+  "productionReady": false,
+  "remainingGates": [
+    "Android source adapter",
+    "all current overlay/POI classification parity",
+    "on-phone rendering and first-load tests",
+    "browser delivery CORS or same-origin free proxy"
+  ],
+  "reportedTrackProbe": {
+    "featureId": 6931492970,
+    "osmWay": 866436621,
+    "presentInSnapshot": true,
+    "sameFeature": true,
+    "tags": {
+      "colour": "red",
+      "highway": "track",
+      "tracktype": "grade2"
+    },
+    "tile": [
+      14,
+      9782,
+      6742
+    ]
+  },
+  "schema": "bedarki-mapdata-v1",
+  "source": {
+    "attribution": "© OpenStreetMap contributors",
+    "bytes": 153869254,
+    "license": "ODbL-1.0",
+    "md5": "3af8cfb67ad33fd5cee22e54326c3691",
+    "osmTimestamp": "2026-12-03T00:38:59Z",
+    "sha256": "b08b2c91b53d0e80f0cda526fd8ad44f028485b3801b992e8c2f5c4548684c14",
+    "url": "https://download.openstreetmap.fr/extracts/asia/israel_and_palestine.osm.pbf"
+  },
+  "tileCount": 22483
+}

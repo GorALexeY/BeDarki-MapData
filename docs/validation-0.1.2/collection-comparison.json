@@ -1,0 +1,19 @@
+{
+  "sameSource": true,
+  "sameDetailedLayerCounts": true,
+  "sameGeometryErrors": true,
+  "changedCollectionCounts": {
+    "features_route_overview": {
+      "before": 4214,
+      "after": 4513
+    }
+  },
+  "oldIndexBytes": 1520603136,
+  "newIndexBytes": 1520603136,
+  "indexBytesAfterHeaderEqual": false,
+  "headerDifferentOffsets": [
+    98,
+    99
+  ],
+  "builderFingerprint": "93d1f88e4339d29b2431d73ae9f7ca4bd4049759ac3aec523bb9d430d816c28f"
+}

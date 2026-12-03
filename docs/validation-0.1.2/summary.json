@@ -1,0 +1,21 @@
+{
+  "builderVersion": "0.1.2",
+  "sourceSnapshot": "2026-12-03T00:38:59Z",
+  "localCandidate": "osm-20261203T003859Z-b08b2c91b5-93d1f88e43",
+  "tests": {
+    "total": 49,
+    "skipped": 0,
+    "passed": 49
+  },
+  "tiles": 22483,
+  "nationalHandoffGapsBefore": 1524,
+  "nationalHandoffGapsAfter": 0,
+  "sameIdLayerOverlap": 0,
+  "sameIdDuplicateInLayer": 0,
+  "approvedTrailsPreserved": 11,
+  "originalObjectsEqual": 2426763,
+  "originalFeaturesEqual": 2393527,
+  "countryBuildSeconds": 1155.87,
+  "cloudPublication": "Pending user upload and workflow dispatch; no GitHub write authentication in this session.",
+  "appAdapter": "Not yet connected; approved artwork remains an application-style task."
+}

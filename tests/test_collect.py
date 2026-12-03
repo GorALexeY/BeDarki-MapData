@@ -14,11 +14,20 @@ XML = '''<osm version="0.6" generator="BeDarki-test">
 <node id="3" version="1" lat="30.3220" lon="34.9000"/>
 <node id="4" version="1" lat="30.3230" lon="34.9020"><tag k="natural" v="waterhole"/><tag k="image" v="https://example.org/photo.jpg"/></node>
 <node id="5" version="1" lat="31.8" lon="35.2"><tag k="place" v="village"/><tag k="name:he" v="בדיקה"/></node>
+<node id="6" version="1" lat="30.3180" lon="34.8990"/>
+<node id="7" version="1" lat="30.3190" lon="34.8980"/>
+<node id="8" version="1" lat="30.3190" lon="34.9000"/>
+<node id="9" version="1" lat="30.3500" lon="34.9400"/>
 <way id="10" version="2"><nd ref="1"/><nd ref="2"/><tag k="highway" v="track"/><tag k="surface" v="asphalt"/><tag k="colour" v="red"/><tag k="access:conditional" v="no @ (sunset-sunrise)"/></way>
 <way id="11" version="1"><nd ref="2"/><nd ref="3"/><tag k="highway" v="track"/><tag k="tracktype" v="grade2"/><tag k="name" v="untouched"/></way>
 <way id="12" version="1"><nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="1"/><tag k="tourism" v="camp_site"/><tag k="name:he" v="חניון"/></way>
 <way id="13" version="1"><nd ref="1"/><nd ref="3"/><tag k="natural" v="valley"/><tag k="name:he" v="עמק"/></way>
-<relation id="100" version="1"><member type="way" ref="10" role="forward"/><member type="way" ref="11" role=""/><tag k="type" v="route"/><tag k="route" v="hiking"/><tag k="ref" v="42"/><tag k="osmc:symbol" v="red:white:red_bar"/></relation>
+<way id="14" version="1"><nd ref="3"/><nd ref="6"/><tag k="highway" v="path"/></way>
+<way id="15" version="1"><nd ref="6"/><nd ref="7"/><tag k="highway" v="footway"/></way>
+<way id="16" version="1"><nd ref="7"/><nd ref="8"/><tag k="highway" v="steps"/></way>
+<way id="17" version="1"><nd ref="8"/><nd ref="9"/><tag k="highway" v="primary"/></way>
+<way id="18" version="1"><nd ref="1"/><nd ref="6"/><tag k="highway" v="path"/></way>
+<relation id="100" version="1"><member type="way" ref="10" role="forward"/><member type="way" ref="11" role=""/><member type="way" ref="14" role=""/><member type="way" ref="15" role=""/><member type="way" ref="16" role=""/><member type="way" ref="17" role=""/><tag k="type" v="route"/><tag k="route" v="hiking"/><tag k="ref" v="42"/><tag k="osmc:symbol" v="red:white:red_bar"/></relation>
 <relation id="101" version="1"><member type="relation" ref="100" role=""/><tag k="type" v="superroute"/><tag k="route" v="hiking"/><tag k="network" v="nwn"/><tag k="name" v="test national trail"/></relation>
 <relation id="102" version="1"><member type="relation" ref="102" role=""/><tag k="type" v="route"/><tag k="route" v="hiking"/></relation>
 </osm>'''
@@ -72,6 +81,20 @@ class PipelineTest(unittest.TestCase):
         overview = self.features('route_overview', 11)[0]
         self.assertEqual(road['geometry'], overview['geometry'])
         self.assertLess(overview['tippecanoe']['maxzoom'], road['tippecanoe']['minzoom'])
+
+    def test_national_handoff_has_no_gap_for_each_highway_class(self):
+        for ident in (10, 11, 14, 15, 16, 17):
+            with self.subTest(way=ident):
+                road = self.features('roads', ident)[0]
+                overview = self.features('route_overview', ident)[0]
+                self.assertEqual(overview['tippecanoe']['maxzoom'] + 1,
+                                 road['tippecanoe']['minzoom'])
+                self.assertEqual(overview['geometry'], road['geometry'])
+                self.assertEqual(overview['properties'], road['properties'])
+
+    def test_non_national_path_keeps_existing_visibility(self):
+        self.assertFalse(self.features('route_overview', 18))
+        self.assertEqual(self.features('roads', 18)[0]['tippecanoe']['minzoom'], 13)
 
     def test_camp_polygon_retained_once(self):
         camp = self.features('camps', 12)

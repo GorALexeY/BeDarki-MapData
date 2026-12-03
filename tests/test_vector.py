@@ -1,6 +1,7 @@
 import gzip
 import json
 import os
+import sqlite3
 from pathlib import Path
 import sys
 import tempfile
@@ -9,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from collect import collect
 from build import tile
 from common import Budget
-from verify import decoded, xyz
+from verify import decoded, xyz, route_handoff_probe
 from pmtiles.reader import Reader, MmapSource
 from test_collect import XML
 
@@ -58,6 +59,38 @@ class VectorTest(unittest.TestCase):
         f = next(f for f in self.features(14, 'roads') if f['properties']['osm_key'] == 'way/11')
         self.assertEqual(f['properties']['tracktype'], 'grade2')
         self.assertEqual(f['id'], 11 * 8 + 2)
+
+    def test_national_path_footway_and_steps_exist_once_through_handoff(self):
+        for ident in (14, 15, 16):
+            for z in (11, 12, 13, 14):
+                with self.subTest(way=ident, zoom=z):
+                    layers = {name: [f for f in self.features(z, name)
+                                     if f['properties']['osm_key'] == f'way/{ident}']
+                              for name in ('roads', 'route_overview')}
+                    self.assertEqual(sum(map(len, layers.values())), 1)
+                    self.assertEqual(len(layers['route_overview']), int(z < 13))
+                    self.assertEqual(len(layers['roads']), int(z >= 13))
+
+    def test_national_primary_road_has_overview_before_detail_starts(self):
+        for z in (6, 7):
+            layers = {name: [f for f in self.features(z, name)
+                             if f['properties']['osm_key'] == 'way/17']
+                      for name in ('roads', 'route_overview')}
+            self.assertEqual(sum(map(len, layers.values())), 1)
+            self.assertEqual(len(layers['route_overview']), int(z == 6))
+
+    def test_non_national_path_does_not_get_overview(self):
+        for z in (11, 12, 13):
+            self.assertFalse([f for f in self.features(z, 'route_overview')
+                              if f['properties']['osm_key'] == 'way/18'])
+
+    def test_release_gate_checks_real_encoded_walking_path_handoff(self):
+        with sqlite3.connect(self.root / 'collection' / 'objects.sqlite') as db:
+            proof = route_handoff_probe(db, self.reader, self.header)
+        self.assertTrue(proof['presentInSnapshot'])
+        self.assertEqual(proof['osmWay'], 14)
+        self.assertEqual([x['layer'] for x in proof['zooms']],
+                         ['route_overview', 'route_overview', 'roads'])
 
     def test_camp_polygon_survives_real_mvt_encoding(self):
         f = self.features(14, 'camps')[0]

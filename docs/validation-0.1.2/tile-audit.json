@@ -1,0 +1,562 @@
+{
+  "header": {
+    "version": 3,
+    "root_offset": 127,
+    "root_length": 57,
+    "metadata_offset": 184,
+    "metadata_length": 201156,
+    "leaf_directory_offset": 201340,
+    "leaf_directory_length": 46302,
+    "tile_data_offset": 247642,
+    "tile_data_length": 317991441,
+    "addressed_tiles_count": 22483,
+    "tile_entries_count": 21763,
+    "tile_contents_count": 20884,
+    "clustered": true,
+    "internal_compression": "GZIP",
+    "tile_compression": "GZIP",
+    "tile_type": "MVT",
+    "min_zoom": 0,
+    "max_zoom": 14,
+    "min_lon_e7": 251488890,
+    "min_lat_e7": 163328060,
+    "max_lon_e7": 419208810,
+    "max_lat_e7": 346859690,
+    "center_zoom": 14,
+    "center_lon_e7": 344860840,
+    "center_lat_e7": 315317260
+  },
+  "expectedRoadFeatures": 680179,
+  "uniqueRoadFeaturesAtZ14": 680166,
+  "missingAtZ14Count": 13,
+  "missingAtZ14Examples": [
+    3209623858,
+    3209623970,
+    3209624378,
+    3209624514,
+    3209624834,
+    4244022002,
+    6730164018,
+    7609728058,
+    7609728122,
+    12603761546,
+    12603761738,
+    12604202314,
+    12607206850
+  ],
+  "counts": {
+    "road_tile_feature_occurrences": 2621784,
+    "exact_tag_occurrences": 2621502,
+    "tag_difference_key_type": 282,
+    "original_tag_mismatch": 282,
+    "same_encoded_shape_different_ids": 9
+  },
+  "errors": {
+    "original_tag_mismatch": [
+      {
+        "zxy": [
+          12,
+          2452,
+          1668
+        ],
+        "key": "relation/1438429",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4886,
+          3334
+        ],
+        "key": "relation/21279457",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4886,
+          3333
+        ],
+        "key": "relation/21279457",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4885,
+          3331
+        ],
+        "key": "relation/18432572",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4884,
+          3331
+        ],
+        "key": "relation/18432572",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4885,
+          3330
+        ],
+        "key": "relation/18432572",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4887,
+          3328
+        ],
+        "key": "relation/20405067",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4888,
+          3328
+        ],
+        "key": "relation/20405067",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4888,
+          3328
+        ],
+        "key": "relation/6016293",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4889,
+          3328
+        ],
+        "key": "relation/20405066",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4891,
+          3331
+        ],
+        "key": "relation/3893909",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4891,
+          3330
+        ],
+        "key": "relation/3893909",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4892,
+          3329
+        ],
+        "key": "relation/13300930",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4894,
+          3331
+        ],
+        "key": "relation/14354588",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4892,
+          3330
+        ],
+        "key": "relation/3893909",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4892,
+          3331
+        ],
+        "key": "relation/3893909",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4891,
+          3333
+        ],
+        "key": "relation/7546638",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4887,
+          3357
+        ],
+        "key": "relation/10087964",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4887,
+          3357
+        ],
+        "key": "relation/10087965",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      },
+      {
+        "zxy": [
+          13,
+          4887,
+          3357
+        ],
+        "key": "relation/10087966",
+        "differences": {
+          "type": {
+            "source": "multipolygon",
+            "tile": null
+          }
+        }
+      }
+    ]
+  },
+  "tileCountsByZoom": {
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 3,
+    "6": 2,
+    "7": 17,
+    "8": 43,
+    "9": 97,
+    "10": 225,
+    "11": 567,
+    "12": 1565,
+    "13": 4790,
+    "14": 15171
+  },
+  "roadOccurrencesByZoom": {
+    "5": {
+      "roads": 12493,
+      "route_overview": 3477
+    },
+    "6": {
+      "roads": 13361,
+      "route_overview": 3753
+    },
+    "7": {
+      "roads": 21419,
+      "route_overview": 4024
+    },
+    "8": {
+      "roads": 45183,
+      "route_overview": 4567
+    },
+    "9": {
+      "roads": 94743,
+      "route_overview": 4819
+    },
+    "10": {
+      "roads": 102973,
+      "route_overview": 4787
+    },
+    "11": {
+      "roads": 105038,
+      "route_overview": 5044
+    },
+    "12": {
+      "roads": 524667,
+      "route_overview": 1898
+    },
+    "13": {
+      "roads": 811483
+    },
+    "14": {
+      "roads": 858055
+    }
+  },
+  "approvedTrailsAtZ14": {
+    "282071": {
+      "sourceWays": 2481,
+      "visibleWays": 2481,
+      "missingWayIds": []
+    },
+    "364191": {
+      "sourceWays": 241,
+      "visibleWays": 241,
+      "missingWayIds": []
+    },
+    "568661": {
+      "sourceWays": 200,
+      "visibleWays": 200,
+      "missingWayIds": []
+    },
+    "5145441": {
+      "sourceWays": 129,
+      "visibleWays": 129,
+      "missingWayIds": []
+    },
+    "6148296": {
+      "sourceWays": 116,
+      "visibleWays": 116,
+      "missingWayIds": []
+    },
+    "7121629": {
+      "sourceWays": 245,
+      "visibleWays": 245,
+      "missingWayIds": []
+    },
+    "10816954": {
+      "sourceWays": 348,
+      "visibleWays": 348,
+      "missingWayIds": []
+    },
+    "11123868": {
+      "sourceWays": 2392,
+      "visibleWays": 2392,
+      "missingWayIds": []
+    },
+    "14730532": {
+      "sourceWays": 365,
+      "visibleWays": 365,
+      "missingWayIds": []
+    },
+    "15582430": {
+      "sourceWays": 125,
+      "visibleWays": 125,
+      "missingWayIds": []
+    },
+    "15787317": {
+      "sourceWays": 292,
+      "visibleWays": 292,
+      "missingWayIds": []
+    }
+  },
+  "nationalRoadFeatures": 4543,
+  "nationalHighwayMinzoomCounts": {
+    "residential/z12": 197,
+    "primary/z7": 55,
+    "footway/z13": 247,
+    "path/z13": 1213,
+    "secondary/z8": 92,
+    "track/z12": 2128,
+    "pedestrian/z13": 12,
+    "tertiary/z9": 144,
+    "trunk/z5": 28,
+    "unclassified/z12": 252,
+    "service/z12": 107,
+    "steps/z13": 38,
+    "cycleway/z13": 17,
+    "tertiary_link/z9": 5,
+    "secondary_link/z8": 3,
+    "trunk_link/z5": 2,
+    "<none>/z13": 2,
+    "living_street/z12": 1
+  },
+  "nationalPresentAt11And13ButMissingAt12": 0,
+  "nationalGapExamples": [],
+  "sameEncodedShapeDifferentIdsExamples": [
+    {
+      "zxy": [
+        14,
+        9772,
+        6660
+      ],
+      "fid1": 7962241058,
+      "fid2": 2988628386
+    },
+    {
+      "zxy": [
+        14,
+        9784,
+        6669
+      ],
+      "fid1": 9475524930,
+      "fid2": 9478009794
+    },
+    {
+      "zxy": [
+        14,
+        9784,
+        6669
+      ],
+      "fid1": 9475524978,
+      "fid2": 9478009762
+    },
+    {
+      "zxy": [
+        14,
+        9765,
+        6678
+      ],
+      "fid1": 11797704522,
+      "fid2": 11797704546
+    },
+    {
+      "zxy": [
+        14,
+        9811,
+        6663
+      ],
+      "fid1": 5601628618,
+      "fid2": 316235122
+    },
+    {
+      "zxy": [
+        14,
+        9793,
+        6641
+      ],
+      "fid1": 10778243282,
+      "fid2": 10778243306
+    },
+    {
+      "zxy": [
+        14,
+        9780,
+        6654
+      ],
+      "fid1": 12492164114,
+      "fid2": 10188794914
+    },
+    {
+      "zxy": [
+        14,
+        9776,
+        6644
+      ],
+      "fid1": 1804752434,
+      "fid2": 200879698
+    },
+    {
+      "zxy": [
+        14,
+        9783,
+        6642
+      ],
+      "fid1": 2129797770,
+      "fid2": 8853292490
+    }
+  ],
+  "seconds": 74.48,
+  "limits": [
+    "Cross-OSM-ID equal clipped tile fragments are candidates, not proof of duplicate real roads.",
+    "Features in neighboring tile buffers are normal; duplication assessed within each tile.",
+    "MapLibre style layers and cross-fading are not exercised by this file audit."
+  ]
+}

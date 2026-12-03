@@ -1,0 +1,21 @@
+{
+  "tables": {
+    "metadata": {
+      "rows": 2,
+      "exactMatch": true,
+      "differences": []
+    },
+    "objects": {
+      "rows": 2426763,
+      "exactMatch": true,
+      "differences": []
+    },
+    "features": {
+      "rows": 2393527,
+      "exactMatch": true,
+      "differences": []
+    }
+  },
+  "seconds": 10.71,
+  "sqliteFileByteDifferences": "SQLite implementation/header/index bytes differ; source objects, metadata and feature records compared logically in full."
+}

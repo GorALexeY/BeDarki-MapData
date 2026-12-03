@@ -203,10 +203,15 @@ def collect(pbf, output, source, budget=None):
             streams[name].write(compact(item) + '\n')
         emit(layer, feature)
         national = [r for r in membership if r['tags'].get('route') in {'hiking', 'foot'} and r['tags'].get('network') in {'iwn', 'nwn'}]
-        if layer == 'roads' and national and feature['tippecanoe']['minzoom'] >= 12:
-            # Detail and overview zoom ranges do not overlap. Never use a
-            # separately simplified relation to paint markings over close roads.
-            overview = dict(feature, tippecanoe={'layer': 'route_overview', 'minzoom': 5, 'maxzoom': 11})
+        detail_minzoom = feature['tippecanoe']['minzoom']
+        if layer == 'roads' and national and detail_minzoom > 5:
+            # Continue each way's overview until its own detailed geometry starts.
+            # Paths/steps start at z13, tracks at z12, and primary roads at z7.
+            # A fixed z11 cutoff left a gap for paths and early main-road legs.
+            # The original way and its route metadata remain one geometry owner
+            # at each zoom; never paint a separately traced route on top of it.
+            overview = dict(feature, tippecanoe={'layer': 'route_overview', 'minzoom': 5,
+                                              'maxzoom': detail_minzoom - 1})
             emit('route_overview', overview)
             stats['features_route_overview'] += 1
         stats['features_' + layer] += 1

@@ -10,6 +10,7 @@ import sqlite3
 from pmtiles.reader import Reader, MmapSource, all_tiles
 from pmtiles.tile import Compression, TileType
 import mapbox_vector_tile
+from shapely.geometry import shape
 from build import verify_assets
 from common import SCHEMA, atomic_json
 
@@ -27,6 +28,46 @@ def decoded(reader, header, zxy):
     if header['tile_compression'] == Compression.GZIP:
         data = gzip.decompress(data)
     return mapbox_vector_tile.decode(data)
+
+
+def route_handoff_probe(db, reader, header):
+    """Check a real national walking path across the z11/z12/z13 handoff.
+
+    Use a sufficiently long path so grid quantization of sub-meter features
+    cannot be mistaken for an absent zoom. The synthetic vector tests cover
+    paths, footways, steps and national legs using major roads as well.
+    """
+    rows = db.execute("""
+        SELECT f.fid,f.osm_id,f.geometry,f.route_relations
+        FROM features f JOIN objects o ON o.type=f.type AND o.id=f.osm_id
+        JOIN feature_bounds b USING(fid)
+        WHERE f.layer='roads' AND f.type='way'
+          AND json_extract(o.tags,'$.highway')='path'
+          AND f.route_relations!='[]'
+          AND (b.maxx-b.minx>.003 OR b.maxy-b.miny>.003)
+        ORDER BY f.osm_id
+    """)
+    for fid, ident, geometry, routes in rows:
+        membership = json.loads(routes)
+        if not any(r['tags'].get('route') in {'hiking', 'foot'}
+                   and r['tags'].get('network') in {'iwn', 'nwn'} for r in membership):
+            continue
+        geometry = json.loads(geometry)
+        if geometry['type'] != 'LineString':
+            continue
+        midpoint = shape(geometry).interpolate(.5, normalized=True)
+        proof = {'osmWay': ident, 'presentInSnapshot': True, 'zooms': []}
+        for zoom in (11, 12, 13):
+            zxy = xyz(midpoint.x, midpoint.y, zoom)
+            data = decoded(reader, header, zxy)
+            found = {name: [f for f in data.get(name, {}).get('features', [])
+                            if f['id'] == fid] for name in ('roads', 'route_overview')}
+            expected_layer = 'route_overview' if zoom < 13 else 'roads'
+            if sum(len(x) for x in found.values()) != 1 or len(found[expected_layer]) != 1:
+                raise ValueError(f'National path {ident} missing or duplicated at zoom {zoom}')
+            proof['zooms'].append({'tile': zxy, 'layer': expected_layer, 'matches': 1})
+        return proof
+    return {'presentInSnapshot': False, 'reason': 'No sufficiently long national walking path in this source'}
 
 
 def verify(directory, database):
@@ -80,6 +121,7 @@ def verify(directory, database):
                     raise ValueError('Tile exceeds 2 MiB delivery budget')
             if not tile_count:
                 raise ValueError('Empty map')
+            handoff_proof = route_handoff_probe(db, reader, header)
             # Prove the original reported track has its grade on its own geometry.
             # This national probe is optional only when that way no longer exists
             # in the upstream region. Other category checks above still apply.
@@ -103,6 +145,7 @@ def verify(directory, database):
     result = {'schema': SCHEMA, 'source': source, 'tileCount': tile_count,
               'largestCompressedTileBytes': largest, 'layers': counts,
               'originalWayTagCounts': dict(stats), 'reportedTrackProbe': proof,
+              'nationalPathHandoffProbe': handoff_proof,
               'productionReady': False,
               'remainingGates': ['Android source adapter', 'all current overlay/POI classification parity',
                                   'on-phone rendering and first-load tests', 'browser delivery CORS or same-origin free proxy']}

@@ -1,0 +1,317 @@
+{
+  "sourceSnapshot": "2026-12-03T00:38:59Z",
+  "sourceSha256": "b08b2c91b53d0e80f0cda526fd8ad44f028485b3801b992e8c2f5c4548684c14",
+  "scope": "Presence of the previously approved eleven route relations and road membership; no fresh field-mark verification or symbol artwork added.",
+  "trails": [
+    {
+      "osmRelation": 10816954,
+      "tags": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/e/ea/IHM_שביל_הסנהדרין_4.jpeg",
+        "name": "שביל הסנהדרין",
+        "name:en": "Sanhedrin Trail",
+        "name:he": "שביל הסנהדרין",
+        "network": "rwn",
+        "operator": "רשות העתיקות",
+        "osmc:symbol": "green:green:blue_right:red_stripe",
+        "route": "hiking",
+        "type": "route",
+        "website": "https://shvila.co.il",
+        "wikipedia": "he:שביל הסנהדרין",
+        "wikipedia:he": "שביל הסנהדרין"
+      },
+      "memberWaysInRoadFeatures": 348,
+      "sampleWays": [
+        32591880,
+        32591881,
+        42281961,
+        42995460,
+        42995463
+      ]
+    },
+    {
+      "osmRelation": 282071,
+      "tags": {
+        "alt_name:en": "Shvil Israel",
+        "colour": "orange",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/9/90/PikiWiki_Israel_12132_Geography_of_Israel.jpg",
+        "image1": "https://upload.wikimedia.org/wikipedia/commons/3/33/IHM_שביל_ישראל_2.jpeg",
+        "image2": "https://upload.wikimedia.org/wikipedia/commons/d/dd/IHM_שביל_ישראל_3.jpeg",
+        "int_name": "Israel Trail",
+        "int_name:en": "Israel Trail",
+        "name": "שביל ישראל",
+        "name:ar": "ممر إسرائيل الوطني",
+        "name:de": "Israel National Trail",
+        "name:en": "Israel National Trail",
+        "name:he": "שביל ישראל",
+        "network": "nwn",
+        "operator": "itc",
+        "osmc:symbol": "orange:orange:white_right:blue_stripe",
+        "route": "hiking",
+        "short_name": "INT",
+        "type": "route",
+        "wikidata": "Q583897",
+        "wikipedia": "he:שביל ישראל",
+        "wikipedia:en": "Israel National Trail",
+        "wikipedia:he": "שביל ישראל"
+      },
+      "memberWaysInRoadFeatures": 2481,
+      "sampleWays": [
+        5059546,
+        8008127,
+        12526869,
+        24534995,
+        24873719
+      ]
+    },
+    {
+      "osmRelation": 568661,
+      "tags": {
+        "colour": "green",
+        "description": "שביל באורך 130 ק\"מ לאורך הצד המזרחי של רמת הגולן. השביל מתחיל בצפון באתר החרמון (הקופות) ובדרום הרמה בעין עקוב (תאופיק). השביל מסומן בסימון שבילים בצבעים לבן, כחול וירוק וסומן ע\"י הוועדה לשבילי ישראל ביוזמת עמותת תיירות גולן.",
+        "description:he": "שביל באורך 130 ק\"מ לאורך הצד המזרחי של רמת הגולן. השביל מתחיל בצפון באתר החרמון (הקופות) ובדרום הרמה בעין עקוב (תאופיק). השביל מסומן בסימון שבילים בצבעים לבן, כחול וירוק וסומן ע\"י הוועדה לשבילי ישראל ביוזמת עמותת תיירות גולן.",
+        "name": "שביל הגולן",
+        "name:ar": "ممر الجولان",
+        "name:en": "Golan Trail",
+        "name:he": "שביל הגולן",
+        "network": "rwn",
+        "operator": "itc",
+        "osmc:symbol": "green:green:white_right:blue_stripe",
+        "route": "hiking",
+        "type": "route",
+        "website": "https://tourgolan.org.il/golan-trail/",
+        "wikidata": "Q6883092",
+        "wikipedia": "he:שביל הגולן",
+        "wikipedia:he": "שביל הגולן"
+      },
+      "memberWaysInRoadFeatures": 200,
+      "sampleWays": [
+        53822235,
+        55465566,
+        55885540,
+        55885617,
+        55886110
+      ]
+    },
+    {
+      "osmRelation": 5145441,
+      "tags": {
+        "image": "https://upload.wikimedia.org/wikipedia/commons/b/b8/IHM_Kinneret_Trail.jpeg",
+        "image1": "https://upload.wikimedia.org/wikipedia/commons/9/92/IHM_Kinneret_Trail_1.jpeg",
+        "image2": "https://upload.wikimedia.org/wikipedia/commons/9/93/IHM_Kinneret_Trail_2.jpeg",
+        "image3": "https://upload.wikimedia.org/wikipedia/commons/c/c8/IHM_Kinneret_Trail_3.jpeg",
+        "image4": "https://upload.wikimedia.org/wikipedia/commons/b/ba/IHM_Kinneret_Trail_4.jpeg",
+        "image5": "https://upload.wikimedia.org/wikipedia/commons/e/ef/IHM_Kinneret_Trail_5.jpeg",
+        "image6": "https://upload.wikimedia.org/wikipedia/commons/5/51/IHM_Kinneret_Trail_6.jpeg",
+        "name": "שביל סובב כנרת",
+        "name:en": "Kinneret Trail",
+        "name:he": "שביל סובב כנרת",
+        "network": "rwn",
+        "operator": "itc",
+        "osmc:symbol": "blue:blue:white_right:purple_stripe",
+        "route": "hiking",
+        "type": "route"
+      },
+      "memberWaysInRoadFeatures": 129,
+      "sampleWays": [
+        24598798,
+        36690521,
+        41108778,
+        77723001,
+        79115839
+      ]
+    },
+    {
+      "osmRelation": 14730532,
+      "tags": {
+        "fixme": "Verify and complete on the spot",
+        "name": "Jerusalem Trail",
+        "name:en": "Jerusalem Trail",
+        "name:he": "שביל ירושלים",
+        "network": "rwn",
+        "operator": "kkl;Jerusalem municipality",
+        "osmc:symbol": "yellow:blue:yellow_stripe",
+        "route": "hiking",
+        "type": "route",
+        "wikidata": "Q6185202",
+        "wikipedia": "he:שביל ירושלים",
+        "wikipedia:he": "שביל ירושלים"
+      },
+      "memberWaysInRoadFeatures": 365,
+      "sampleWays": [
+        4705681,
+        4710061,
+        4719636,
+        4719638,
+        4722307
+      ]
+    },
+    {
+      "osmRelation": 11123868,
+      "tags": {
+        "colour": "yellow",
+        "description": "Golani Trail - A National hiking trail - 1200 km from Eilat to mount Hermon. Follows the Golani, Israeli, Historic sites and viewpoints. Divided to 10-15 km segments with explanation on the maps.",
+        "description:en": "golani trail is 1,200 KM long",
+        "description:fr": "le chemin de golani",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/0/03/סימון_בשטח2.jpg",
+        "name": "שביל גולני",
+        "name:ar": "مسار جولاني",
+        "name:de": "Golani Loipe",
+        "name:en": "Golani Trail",
+        "name:es": "Caminata Golani",
+        "name:fr": "le chemin de golani",
+        "name:he": "שביל גולני",
+        "name:ru": "Маршрут Голани",
+        "network": "nwn",
+        "operator": "Friends Of Golani nonprofit foundation",
+        "osmc:symbol": "yellow:green:yellow_stripe",
+        "route": "hiking",
+        "type": "route",
+        "website": "https://www.amuta-golani.co.il/trail-golani/"
+      },
+      "memberWaysInRoadFeatures": 2392,
+      "sampleWays": [
+        5059546,
+        26590554,
+        29161511,
+        29185958,
+        29185963
+      ]
+    },
+    {
+      "osmRelation": 15787317,
+      "tags": {
+        "colour": "purple",
+        "distance": "70",
+        "name": "שביל מגידו",
+        "name:ar": "مجيدو تريل",
+        "name:en": "Megiddo Trail",
+        "name:he": "שביל מגידו",
+        "network": "rwn",
+        "operator": "itc",
+        "osmc:symbol": "purple:white:purple_stripe",
+        "roundtrip": "yes",
+        "route": "hiking",
+        "start_date": "2023-04-15",
+        "type": "route",
+        "website": "https://www.kkl.org.il/travel/trips/megiddo_trail/"
+      },
+      "memberWaysInRoadFeatures": 292,
+      "sampleWays": [
+        36823760,
+        47270086,
+        47270549,
+        47270726,
+        47271319
+      ]
+    },
+    {
+      "osmRelation": 6148296,
+      "tags": {
+        "alt_name:en": "Makhtesh Ramon Loop",
+        "colour": "#800080",
+        "name": "סובב מכתש רמון",
+        "name:en": "Tour of Makhtesh Ramon",
+        "name:he": "סובב מכתש רמון",
+        "network": "rwn",
+        "operator": "itc",
+        "osmc:symbol": "purple:white:purple_stripe",
+        "route": "hiking",
+        "short_name": "TMR",
+        "type": "route",
+        "website": "https://mitzpe-ramon.co.il/סובב-מכתש-רמון-המדריך-הרשמי-השלם/",
+        "wikidata": "Q105811485",
+        "wikipedia": "he:שביל סובב מכתש רמון",
+        "wikipedia:he": "שביל סובב מכתש רמון"
+      },
+      "memberWaysInRoadFeatures": 116,
+      "sampleWays": [
+        58680475,
+        68748588,
+        86594362,
+        86594368,
+        89943459
+      ]
+    },
+    {
+      "osmRelation": 7121629,
+      "tags": {
+        "description": "ייחודו של העמק במעיינות הרבים שבו, הנובעים למרגלות הגלבוע. נחל חרוד זורם כל השנה. בריכות דגים רבות, עופות מים. בעונות הנדידה חולפים מאות אלפי עופות. השביל מסומן לכל אורכו גם במפת סימון שבילים הגליל התחתון.",
+        "description:he": "ייחודו של העמק במעיינות הרבים שבו, הנובעים למרגלות הגלבוע. נחל חרוד זורם כל השנה. בריכות דגים רבות, עופות מים. בעונות הנדידה חולפים מאות אלפי עופות. השביל מסומן לכל אורכו גם במפת סימון שבילים הגליל התחתון.",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/0/07/IHM_שביל_עמק_המעיינות.jpeg",
+        "name": "שביל עמק המעיינות",
+        "name:en": "Valley of Springs Trail",
+        "name:he": "שביל עמק המעיינות",
+        "network": "rwn",
+        "operator": "itc",
+        "osmc:symbol": "orange:white:orange_stripe",
+        "route": "hiking",
+        "type": "route",
+        "wikipedia": "he:שביל עמק המעיינות",
+        "wikipedia:he": "שביל עמק המעיינות"
+      },
+      "memberWaysInRoadFeatures": 245,
+      "sampleWays": [
+        79678059,
+        79678143,
+        80284062,
+        80284097,
+        80284100
+      ]
+    },
+    {
+      "osmRelation": 364191,
+      "tags": {
+        "alt_name:he": "דרך הבשורה",
+        "colour": "orange",
+        "name": "שביל ישו",
+        "name:ar": "ممر عيسى",
+        "name:de": "Jesusweg",
+        "name:en": "Jesus Trail",
+        "name:he": "שביל ישו",
+        "name:hu": "Jézus-ösvény",
+        "network": "rwn",
+        "operator": "itc",
+        "osmc:symbol": "orange:white:orange_stripe",
+        "route": "hiking",
+        "type": "route",
+        "website": "https://jesustrail.com/",
+        "wikidata": "Q1149449",
+        "wikipedia": "he:שביל ישו",
+        "wikipedia:en": "Jesus Trail",
+        "wikipedia:he": "שביל ישו"
+      },
+      "memberWaysInRoadFeatures": 241,
+      "sampleWays": [
+        32591880,
+        32591881,
+        42258584,
+        46428469,
+        46428852
+      ]
+    },
+    {
+      "osmRelation": 15582430,
+      "tags": {
+        "fixme": "verify entire route, continue towards the Sea of Galilee",
+        "name": "דרך הבשורה",
+        "name:en": "Gospel Trail",
+        "name:he": "דרך הבשורה",
+        "name:hu": "Evangélium-ösvény",
+        "network": "rwn",
+        "operator": "Ministry of Tourism",
+        "pilgrimage": "yes",
+        "route": "hiking",
+        "start_date": "2011-11-29",
+        "type": "route"
+      },
+      "memberWaysInRoadFeatures": 125,
+      "sampleWays": [
+        8007985,
+        8008045,
+        41170044,
+        54429186,
+        54429194
+      ]
+    }
+  ]
+}

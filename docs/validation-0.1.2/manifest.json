@@ -1,0 +1,72 @@
+{
+  "assets": [
+    {
+      "bytes": 318239083,
+      "name": "israel.pmtiles",
+      "role": "vector-map",
+      "sha256": "3f0e2dda21ca480a5f1a420b6fded64a3badbe0ecc994fac8c86d3e7b30069d2"
+    },
+    {
+      "bytes": 401117807,
+      "name": "objects.sqlite.gz",
+      "role": "details-search-index",
+      "sha256": "15a4f6e3172e214ad13809765c533d29119e3fecc7b39b720f768fa9aaa590a5"
+    },
+    {
+      "bytes": 153869254,
+      "name": "israel.osm.pbf",
+      "role": "complete-ODbL-source",
+      "sha256": "b08b2c91b53d0e80f0cda526fd8ad44f028485b3801b992e8c2f5c4548684c14"
+    },
+    {
+      "bytes": 6112,
+      "name": "collection-report.json",
+      "role": "audit",
+      "sha256": "106949fe00e004009f70384c97d4dddd1a1d66331378ebc055a1ee4d09b071e9"
+    }
+  ],
+  "buildSeconds": 1155.87,
+  "builderSha256": "93d1f88e4339d29b2431d73ae9f7ca4bd4049759ac3aec523bb9d430d816c28f",
+  "builderVersion": "0.1.2",
+  "externalUnchanged": [
+    "terrain/DEM",
+    "contours derived on device",
+    "BRouter routing graph",
+    "weather/IMS radar",
+    "photo origins"
+  ],
+  "layers": {
+    "aeroways": 1835,
+    "barriers": 30908,
+    "boundaries": 3827,
+    "buildings": 1206859,
+    "camps": 1455,
+    "details": 60292,
+    "landcover": 107688,
+    "landforms": 1270,
+    "other": 165677,
+    "peaks": 1178,
+    "places": 6692,
+    "poi": 96184,
+    "protected": 488,
+    "roads": 680179,
+    "water": 5854,
+    "waterways": 23141
+  },
+  "maxzoom": 14,
+  "productionReady": false,
+  "release": "osm-20261203T003859Z-b08b2c91b5-93d1f88e43",
+  "requiresAppAdapter": true,
+  "roadGeometryPolicy": "one OSM way; markings in the same feature; no parallel external road source",
+  "schema": "bedarki-mapdata-v1",
+  "source": {
+    "attribution": "© OpenStreetMap contributors",
+    "bytes": 153869254,
+    "license": "ODbL-1.0",
+    "md5": "3af8cfb67ad33fd5cee22e54326c3691",
+    "osmTimestamp": "2026-12-03T00:38:59Z",
+    "sha256": "b08b2c91b53d0e80f0cda526fd8ad44f028485b3801b992e8c2f5c4548684c14",
+    "url": "https://download.openstreetmap.fr/extracts/asia/israel_and_palestine.osm.pbf"
+  },
+  "staticApkPolicy": "retain current small static assets and themes; not part of this OSM publication"
+}
