@@ -1,0 +1,56 @@
+{
+  "sourceSha256": "b08b2c91b53d0e80f0cda526fd8ad44f028485b3801b992e8c2f5c4548684c14",
+  "scope": "actual Eilat source records and municipal polygons; search export regression, not a published full-country build",
+  "examples": [
+    [
+      "node/27132996",
+      "אילת",
+      "city",
+      ""
+    ],
+    [
+      "node/2378304437",
+      "אילת",
+      "osm_other",
+      ""
+    ],
+    [
+      "way/1036384710",
+      "אילת",
+      "street",
+      "באר שבע"
+    ],
+    [
+      "way/108753088",
+      "אילת",
+      "street",
+      ""
+    ],
+    [
+      "way/108753089",
+      "אילת",
+      "street",
+      ""
+    ],
+    [
+      "way/109081717",
+      "אילת",
+      "street",
+      ""
+    ],
+    [
+      "way/109081718",
+      "אילת",
+      "street",
+      ""
+    ],
+    [
+      "way/109081719",
+      "אילת",
+      "street",
+      ""
+    ]
+  ],
+  "canonicalEilatCities": 1,
+  "beerShevaEilatStreetSegments": 52
+}

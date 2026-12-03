@@ -14,6 +14,7 @@ import unicodedata
 
 import osmium
 from shapely.geometry import shape
+from shapely.strtree import STRtree
 from common import compact, digest
 from presentation import REGISTRY, category, verified_route
 
@@ -132,19 +133,28 @@ def export_search(db, output, source):
         PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF;
         CREATE TABLE metadata(key TEXT PRIMARY KEY,value TEXT NOT NULL) WITHOUT ROWID;
         CREATE TABLE entries(id TEXT PRIMARY KEY,label TEXT NOT NULL,kind TEXT NOT NULL,
-          tokens TEXT NOT NULL,normalized TEXT NOT NULL,lat REAL NOT NULL,lon REAL NOT NULL) WITHOUT ROWID;
+          tokens TEXT NOT NULL,normalized TEXT NOT NULL,lat REAL NOT NULL,lon REAL NOT NULL,locality TEXT NOT NULL DEFAULT '') WITHOUT ROWID;
         CREATE INDEX entries_name ON entries(normalized);
     ''')
     target.execute('INSERT INTO metadata VALUES (?,?)', ('schema', 'bedarki-search-v1'))
     target.execute('INSERT INTO metadata VALUES (?,?)', ('sourceTimestamp', source['osmTimestamp']))
     target.execute('INSERT INTO metadata VALUES (?,?)', ('sourceSha256', source['sha256']))
+    settlements=[]
+    for tags,geo in db.execute("SELECT o.tags,f.geometry FROM features f JOIN objects o ON o.type=f.type AND o.id=f.osm_id WHERE f.layer='boundaries' AND json_extract(o.tags,'$.admin_level') IN ('8','9')"):
+        data=json.loads(tags);name=data.get('name:he') or data.get('name') or data.get('name:en')
+        if name:
+            geometry=shape(json.loads(geo))
+            if geometry.geom_type in ('Polygon','MultiPolygon'):settlements.append((geometry,name))
+    tree=STRtree([g for g,n in settlements]) if settlements else None
     count = 0
+    seen_places={}
     for typ, ident, layer, text, geo in db.execute("""
         SELECT f.type,f.osm_id,f.layer,o.tags,f.geometry FROM features f
         JOIN objects o ON o.type=f.type AND o.id=f.osm_id
         WHERE f.layer!='map_labels' AND
           (json_extract(o.tags,'$.name') IS NOT NULL OR json_extract(o.tags,'$."name:he"') IS NOT NULL
            OR json_extract(o.tags,'$."name:en"') IS NOT NULL)
+        ORDER BY CASE f.type WHEN 'node' THEN 0 WHEN 'way' THEN 1 ELSE 2 END
     """):
         tags = json.loads(text)
         name = tags.get('name:he') or tags.get('name') or tags.get('name:en') or ''
@@ -152,10 +162,21 @@ def export_search(db, output, source):
             continue
         geometry = shape(json.loads(geo))
         anchor = geometry.interpolate(.5, normalized=True) if geometry.geom_type == 'LineString' else geometry.representative_point()
-        kind = tags.get('place') or ('reserve' if layer == 'protected' else category(tags) or tags.get('natural') or tags.get('highway') or 'place')
+        kind = tags.get('place') or (('street' if tags.get('highway') in {'motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','pedestrian'} else tags.get('highway','place')) if layer=='roads' else 'reserve' if layer == 'protected' else category(tags) or tags.get('natural') or 'place')
+        wikidata=tags.get('wikidata')
+        if layer=='boundaries' and wikidata in seen_places:
+            continue
+        if tags.get('place') in {'city','town','village','hamlet'} and wikidata:
+            if wikidata in seen_places:
+                continue
+            seen_places[wikidata]=f'{typ}/{ident}'
+        locality=''
+        if kind=='street' and tree is not None:
+            matches=[settlements[int(i)] for i in tree.query(anchor,predicate='intersects')]
+            if matches:locality=min(matches,key=lambda item:item[0].area)[1]
         aliases = normalize(' '.join(str(tags.get(k, '')) for k in ('name', 'name:he', 'name:en', 'name:ru', 'name:ar', 'alt_name', 'short_name', 'ref')))
-        target.execute('INSERT OR IGNORE INTO entries VALUES (?,?,?,?,?,?,?)',
-                       (f'{typ}/{ident}', name[:300], kind[:80], aliases[:3000], normalize(name), anchor.y, anchor.x))
+        target.execute('INSERT OR IGNORE INTO entries VALUES (?,?,?,?,?,?,?,?)',
+                       (f'{typ}/{ident}', name[:300], kind[:80], aliases[:3000], normalize(name), anchor.y, anchor.x, locality))
         count += 1
     target.execute('INSERT INTO metadata VALUES (?,?)', ('entries', str(count)))
     target.commit()

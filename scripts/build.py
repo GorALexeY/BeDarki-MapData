@@ -17,7 +17,7 @@ from mobile_assets import export_mobile_assets
 def builder_digest(root):
     import hashlib
     h = hashlib.sha256()
-    paths = [*root.glob('scripts/*.py'), *root.glob('config/*.json'), root / 'requirements.txt', root / 'toolchain.json']
+    paths = [*root.glob('scripts/*.py'), *root.glob('config/*.json'), *root.glob('config/*.geojson'), root / 'requirements.txt', root / 'toolchain.json']
     for path in sorted(paths):
         h.update(str(path.relative_to(root)).encode())
         h.update(path.read_bytes())

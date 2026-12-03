@@ -11,6 +11,8 @@ import sqlite3
 import time
 import osmium
 from shapely import from_wkb
+from shapely.geometry import shape, mapping
+from shapely.prepared import prep
 from common import Budget, SCHEMA, atomic_json, compact
 from presentation import render_properties
 
@@ -199,6 +201,8 @@ def collect(pbf, output, source, budget=None):
     ''')
     db.execute('INSERT INTO metadata VALUES (?,?)', ('source', compact(source)))
     db.execute('INSERT INTO metadata VALUES (?,?)', ('schema', SCHEMA))
+    coverage=shape(json.loads((Path(__file__).resolve().parents[1]/'config/coverage.geojson').read_text())['features'][0]['geometry'])
+    country=prep(coverage)
     factory = osmium.geom.WKBFactory()
     routes, cycle_count = route_index(pbf)
     stats = Counter(route_cycles=cycle_count)
@@ -214,6 +218,23 @@ def collect(pbf, output, source, budget=None):
         return round(value, 7) if isinstance(value, float) else value
 
     def write_feature(typ, ident, tags, geom, area=False):
+        if geom.is_empty or not geom.is_valid:
+            stats['invalid_or_empty_geometry'] += 1
+            return
+        if not country.intersects(geom):
+            stats['outside_coverage'] += 1
+            return
+        original_dimension=2 if geom.geom_type in ('Polygon','MultiPolygon') else 1 if geom.geom_type in ('LineString','MultiLineString') else 0
+        if not country.covers(geom):
+            geom=geom.intersection(coverage)
+            if geom.geom_type=='GeometryCollection':
+                from shapely.ops import unary_union
+                parts=[g for g in geom.geoms if g.geom_type in ('Polygon','MultiPolygon')] if area else [g for g in geom.geoms if g.geom_type in ('LineString','MultiLineString')]
+                geom=unary_union(parts)
+            if original_dimension==2 and geom.area==0 or original_dimension==1 and geom.length==0:
+                stats['outside_coverage'] += 1
+                return
+            stats['clipped_to_coverage'] += 1
         if geom.is_empty:
             stats['empty_geometry'] += 1
             return

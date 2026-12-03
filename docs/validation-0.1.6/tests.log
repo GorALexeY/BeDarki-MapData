@@ -1,0 +1,14 @@
+...........................OSM source connection attempt 1/4 (automatic) failed: <urlopen error [Errno 101] Network is unreachable>
+OSM source connection attempt 2/4 (automatic) failed: <urlopen error [Errno 101] Network is unreachable>
+..OSM source connection attempt 1/4 (automatic) failed: [Errno 104] reset
+.OSM source connection attempt 1/4 (automatic) failed: <urlopen error [Errno 101] Network is unreachable>
+OSM source connection attempt 2/4 (automatic) failed: <urlopen error [Errno 101] Network is unreachable>
+OSM source connection attempt 3/4 (IPv4) failed: <urlopen error [Errno 101] Network is unreachable>
+OSM source connection attempt 4/4 (IPv4) failed: <urlopen error [Errno 101] Network is unreachable>
+................................
+----------------------------------------------------------------------
+Ran 62 tests in 2.499s
+
+OK
+{"repository": "owner/BeDarki-MapData", "release": "osm-20261201T000000Z-1234567890-abcdef1234", "candidate": true, "publishRequested": false, "assetCount": 2}
+{"repository": "owner/BeDarki-MapData", "release": "osm-20261201T000000Z-1234567890-abcdef1234", "candidate": true, "publishRequested": true, "assetCount": 2}

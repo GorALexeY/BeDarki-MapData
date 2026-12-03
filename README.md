@@ -1,3 +1,9 @@
+# BeDarki MapData 0.1.6
+
+Country clipping and city/street search update. Upload this full source to the existing repository and run the publishing workflow. See INSTALL_0.1.6_RU.md. This archive contains source, not an already published country build.
+
+Previous releases:
+
 # BeDarki MapData 0.1.5
 
 OSM country-wide vector data for BeDarki 0.6.20. Changes: major water areas and named rivers at overview scales; ordinary roads/tracks/paths have their own non-overlapping overview/detail ranges; generic OSM services/shops/amenities retain a clickable label anchor. Raw tags and original geometry are preserved in detail layers and the full source/index. The overview keeps only display/identity/access fields, without duplicating full nested route descriptions; residential/service streets enter at z11, tracks/unclassified roads at z10. A readable map uses scale and collision rules, rather than drawing every point simultaneously.
