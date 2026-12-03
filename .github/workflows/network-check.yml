@@ -1,0 +1,46 @@
+name: BeDarki network check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  connectivity:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check OSM source connectivity
+        shell: bash
+        run: |
+          python3 -u - <<'PY'
+          import concurrent.futures
+          import json
+          import subprocess
+          import tempfile
+          from pathlib import Path
+          probes = [
+              ('Geofabrik MD5', 'https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf.md5'),
+              ('Geofabrik PBF', 'https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf'),
+              ('OSM France MD5', 'https://download.openstreetmap.fr/extracts/asia/israel_and_palestine.osm.pbf.md5'),
+              ('OSM France PBF', 'https://download.openstreetmap.fr/extracts/asia/israel_and_palestine.osm.pbf'),
+              ('BBBike PBF', 'https://data.bbbike.org/osm/pbf/region/asia/israel-and-palestine.osm.pbf'),
+          ]
+          def probe(item):
+              name, url = item
+              with tempfile.TemporaryDirectory() as directory:
+                  target = str(Path(directory) / 'probe.bin')
+                  command = ['curl', '-4', '--silent', '--show-error', '--location',
+                             '--proto', '=https', '--proto-redir', '=https',
+                             '--connect-timeout', '5', '--max-time', '15',
+                             '--retry', '0', '--range', '0-4095', '--max-filesize', '8192',
+                             '--output', target, '--write-out',
+                             'http=%{http_code} ip=%{remote_ip} bytes=%{size_download}', url]
+                  result = subprocess.run(command, text=True, capture_output=True, timeout=20)
+                  return {'source': name, 'result': result.stdout, 'curlExit': result.returncode,
+                          'error': result.stderr.strip()}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
+              for result in executor.map(probe, probes):
+                  print(json.dumps(result), flush=True)
+          print('Diagnostic only: no map was built or published.')
+          print('curlExit=63 with HTTP 200 means the server responded but ignored Range; the size guard stopped the download.')
+          PY
